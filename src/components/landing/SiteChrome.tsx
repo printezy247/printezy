@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, ChevronDown, LogIn, Menu, Pause, Play, Send, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
 import { imgProps } from "@/lib/responsive-images";
 import { getTicker } from "@/lib/ticker.functions";
 import { EZYAI_BOARD_VISIBLE } from "@/lib/ezyai/visibility";
@@ -165,13 +166,13 @@ function navHref(href: string, locale: Locale) {
 }
 
 const NAV_ITEMS = [
-  { key: "nav_signals", href: "/home#features" },
-  { key: "nav_packages", href: "/pricing" },
-  { key: "nav_tools", href: "/indicators" },
-  { key: "nav_macro", href: "/macro" },
+  { key: "nav_signals", href: "/home#features", art: "ticker" },
+  { key: "nav_packages", href: "/pricing", art: "pro" },
+  { key: "nav_tools", href: "/indicators", art: "calculators" },
+  { key: "nav_macro", href: "/macro", art: "macro-bot" },
   // The board's nav item comes and goes with the board itself, rather than
   // being deleted — see src/lib/ezyai/visibility.ts.
-  ...(EZYAI_BOARD_VISIBLE ? ([{ key: "nav_ezyai", href: "/ezyai" }] as const) : []),
+  ...(EZYAI_BOARD_VISIBLE ? ([{ key: "nav_ezyai", href: "/ezyai", art: "bot" }] as const) : []),
 ] as const;
 
 /** Not in the header nav — footer-only wayfinding links. */
@@ -319,6 +320,7 @@ function AuthMenu({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
 
 export function Nav({ theme = "dark" }: { theme?: "light" | "dark" } = {}) {
   const { t, locale } = useTranslation();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -422,7 +424,8 @@ export function Nav({ theme = "dark" }: { theme?: "light" | "dark" } = {}) {
                 <li key={item.href}>
                   <a
                     href={navHref(item.href, locale)}
-                    className="flex min-h-11 items-center text-sm font-medium text-body transition-colors hover:text-primary"
+                    aria-current={pathname === navHref(item.href, locale) ? "page" : undefined}
+                    className="site-nav-link flex min-h-11 items-center text-sm font-medium"
                   >
                     {t(item.key)}
                   </a>
@@ -470,8 +473,10 @@ export function Nav({ theme = "dark" }: { theme?: "light" | "dark" } = {}) {
                   <a
                     href={navHref(item.href, locale)}
                     onClick={closeMenu}
-                    className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-body hover:bg-surface"
+                    aria-current={pathname === navHref(item.href, locale) ? "page" : undefined}
+                    className="site-nav-link flex min-h-11 items-center gap-3 rounded-md px-2 py-1 text-sm font-medium"
                   >
+                    <EzyMapAsset product={item.art} glass className="size-8 shrink-0" />
                     {t(item.key)}
                   </a>
                 </li>

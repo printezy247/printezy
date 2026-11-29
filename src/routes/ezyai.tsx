@@ -2,7 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Send } from "lucide-react";
+import { Activity, Check, History, Info, Send } from "lucide-react";
 import { EzyAiLogo } from "@/components/brand/EzyAiLogo";
 import { Nav, Footer } from "@/components/landing/SiteChrome";
 import { LINKS } from "@/lib/links";
@@ -163,12 +163,13 @@ export function EzyAiPage() {
 
         {/* Tabs */}
         <div
-          className="mt-10 flex gap-6 border-b border-border"
+          className="mt-10 inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-border bg-muted/55 p-1"
           role="tablist"
           aria-label={t("ezyai_desk_label")}
         >
           {EZYAI_TABS.map((id) => {
             const active = tab === id;
+            const Icon = { live: Activity, history: History, about: Info }[id];
             return (
               <button
                 key={id}
@@ -183,13 +184,13 @@ export function EzyAiPage() {
                   goTrack(`ezyai_tab_${id}`);
                 }}
                 onKeyDown={(event) => onTabKeyDown(event, id)}
-                className={`-mb-px border-b-2 px-1 pb-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-start text-sm font-semibold transition-colors sm:px-4 ${
                   active
-                    ? "border-primary text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                    ? "border-border bg-card text-primary shadow-sm"
+                    : "border-transparent text-muted-foreground hover:bg-card/70 hover:text-foreground"
                 }`}
               >
-                {t(TAB_LABEL[id])}
+                <Icon size={16} aria-hidden="true" /> {t(TAB_LABEL[id])}
               </button>
             );
           })}

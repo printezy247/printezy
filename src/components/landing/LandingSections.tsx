@@ -2,6 +2,7 @@ import { imgProps } from "@/lib/responsive-images";
 import { createContext, lazy, Suspense, useContext, useEffect, useState } from "react";
 import mt5LogoAsset from "@/assets/mt5-logo.png";
 import { EzyAiLogo } from "@/components/brand/EzyAiLogo";
+import { EzyMapAsset, type EzyMapProduct } from "@/components/brand/EzyMapAsset";
 import { EZYAI_BOARD_VISIBLE } from "@/lib/ezyai/visibility";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -52,12 +53,6 @@ const macroLogo = "/__l5e/assets-v1/398fbb63-d47e-4553-8892-9dfb7bda17d4/macro-l
 /** Imported, not copied: one place to swap a cover (see lib/ebooks.ts). */
 const ebookMapping = EBOOK_COVER_MAPPING;
 const ebookTechnical = EBOOK_COVER_TECHNICAL;
-
-const tierFree = "/__l5e/assets-v1/174daaab-2584-456e-a536-500846c6e53a/tier-beginner.jpg";
-
-const tierPro = "/__l5e/assets-v1/b081a13c-b17d-495f-addf-bf83f9f20930/tier-pro.jpg";
-const tierPremium = "/__l5e/assets-v1/aed9ef52-2740-4a48-83db-2b807a45e958/tier-premium.jpg";
-const tierElite = "/__l5e/assets-v1/74dd6c4b-6aa9-466c-89ab-b1e0b75b28ac/tier-elite.jpg";
 
 const tradingViewLogo = "https://s3.tradingview.com/userpics/6171439-mFQX_big.png";
 const mt5Logo = mt5LogoAsset;
@@ -156,6 +151,7 @@ export function TrackRecord() {
           onClick={() => goTrack("track_record_telegram")}
           className="flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-primary"
         >
+          <EzyMapAsset product="channel" glass className="mb-3 size-12" loading="lazy" />
           <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-primary">
             {t("track_record_telegram_eyebrow")}
           </p>
@@ -172,6 +168,7 @@ export function TrackRecord() {
           onClick={() => goTrack("track_record_forexfactory")}
           className="flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-accent"
         >
+          <EzyMapAsset product="macro-bot" glass className="mb-3 size-12" loading="lazy" />
           <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-accent">
             {t("track_record_ff_eyebrow")}
           </p>
@@ -243,7 +240,7 @@ type Tier = {
   sku: string;
   event: string;
   highlight?: boolean;
-  image?: string;
+  art: EzyMapProduct;
   price: string;
   priceNote?: string;
   /** Paid tiers also offer the no-card Vantage activation route. */
@@ -268,7 +265,7 @@ const TIERS: Tier[] = [
     href: LINKS.bot,
     sku: "signal_beginner",
     event: "pricing_beginner",
-    image: tierFree,
+    art: "channel",
     freeAlt: true,
   },
   {
@@ -280,7 +277,7 @@ const TIERS: Tier[] = [
     href: LINKS.bot,
     sku: "signal_pro",
     event: "pricing_pro",
-    image: tierPro,
+    art: "pro",
     freeAlt: true,
   },
   {
@@ -293,7 +290,7 @@ const TIERS: Tier[] = [
     sku: "signal_premium",
     event: "pricing_premium",
     highlight: true,
-    image: tierPremium,
+    art: "miniapp",
     freeAlt: true,
   },
   {
@@ -311,7 +308,7 @@ const TIERS: Tier[] = [
     href: LINKS.bot,
     sku: "signal_elite",
     event: "pricing_elite",
-    image: tierElite,
+    art: "bot",
     freeAlt: true,
   },
 ];
@@ -358,32 +355,14 @@ export function Pricing() {
               {t.highlight ? (
                 <div className="bg-gold absolute inset-x-0 top-0 z-10 h-[3px]" aria-hidden="true" />
               ) : null}
-              {t.image ? (
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0c0b]">
-                  {t.highlight ? (
-                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f4d786] backdrop-blur-md shadow-lg">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      {tt("pricing_most_popular")}
-                    </span>
-                  ) : null}
-                  <img
-                    {...imgProps(t.image)}
-                    alt={`${t.name} package preview`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a0c0b]/90 to-transparent" />
-                </div>
-              ) : (
-                <div className="bg-metal relative aspect-[16/9] w-full overflow-hidden border-b border-border">
-                  {t.highlight ? (
-                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f4d786] backdrop-blur-md shadow-lg">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      {tt("pricing_most_popular")}
-                    </span>
-                  ) : null}
-                </div>
-              )}
+              <div className="flex min-h-24 flex-wrap items-center justify-between gap-2 border-b border-border bg-surface/70 px-6 py-4">
+                <EzyMapAsset product={t.art} glass className="size-14" loading="lazy" />
+                {t.highlight && (
+                  <span className="rounded-md bg-accent/10 px-2 py-1 text-xs font-semibold text-accent">
+                    {tt("pricing_most_popular")}
+                  </span>
+                )}
+              </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {t.name}
