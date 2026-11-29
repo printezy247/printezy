@@ -62,7 +62,7 @@ export type MemberDashboard = {
 
 /** Step 1 of sign-in: the bot sends a 6-digit code to the member's chat. */
 export const requestLoginCode = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ handle: z.string().min(2).max(64) }))
+  .validator(z.object({ handle: z.string().min(2).max(64) }))
   .handler(async ({ data }): Promise<{ sent: boolean; message: string }> => {
     const { findMemberByHandle, issueLoginCode } = await import("@/lib/bot/member.server");
     const { checkAuthRateLimit } = await import("@/lib/rate-limit.server");
@@ -90,7 +90,7 @@ export const requestLoginCode = createServerFn({ method: "POST" })
 
 /** Step 2: exchange the code for a long-lived browser session token. */
 export const verifyLoginCode = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ handle: z.string().min(2).max(64), code: z.string().min(4).max(8) }))
+  .validator(z.object({ handle: z.string().min(2).max(64), code: z.string().min(4).max(8) }))
   .handler(async ({ data }): Promise<{ ok: boolean; token?: string; message?: string }> => {
     const { findMemberByHandle, verifyCode } = await import("@/lib/bot/member.server");
     const member = await findMemberByHandle(data.handle);
@@ -110,7 +110,7 @@ export const verifyLoginCode = createServerFn({ method: "POST" })
   });
 
 export const signOutMember = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ token: z.string().min(8).max(200) }))
+  .validator(z.object({ token: z.string().min(8).max(200) }))
   .handler(async ({ data }) => {
     const { destroySession } = await import("@/lib/bot/member.server");
     await destroySession(data.token);
@@ -120,7 +120,7 @@ export const signOutMember = createServerFn({ method: "POST" })
 const sessionInput = z.object({ token: z.string().min(8).max(200) });
 
 export const getDashboard = createServerFn({ method: "POST" })
-  .inputValidator(sessionInput)
+  .validator(sessionInput)
   .handler(async ({ data }): Promise<MemberDashboard> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { resolveSession, highestActiveTier, TIER_RANK } =
@@ -245,7 +245,7 @@ export const getDashboard = createServerFn({ method: "POST" })
 const numeric = z.union([z.number(), z.null()]).optional();
 
 export const saveTrade = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     z.object({
       token: z.string().min(8).max(200),
       id: z.string().uuid().optional(),
@@ -297,7 +297,7 @@ export const saveTrade = createServerFn({ method: "POST" })
   });
 
 export const deleteTrade = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ token: z.string().min(8).max(200), id: z.string().uuid() }))
+  .validator(z.object({ token: z.string().min(8).max(200), id: z.string().uuid() }))
   .handler(async ({ data }): Promise<{ ok: boolean }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { resolveSession } = await import("@/lib/bot/member.server");

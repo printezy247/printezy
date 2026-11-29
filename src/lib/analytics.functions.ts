@@ -13,7 +13,7 @@ const recordSchema = z.object({
 });
 
 export const recordEvent = createServerFn({ method: "POST" })
-  .inputValidator(recordSchema)
+  .validator(recordSchema)
   .handler(async ({ data }) => {
     if (data.eventType === "web_vital" && data.metricValue === undefined) {
       return { ok: false, error: "A web vital measurement is required" };
@@ -58,7 +58,7 @@ const summarySchema = z.object({
 
 export const getEventSummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(summarySchema)
+  .validator(summarySchema)
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { assertAdmin } = await import("@/lib/admin-check.server");
@@ -91,7 +91,7 @@ export type CampaignEngagementRow = {
  */
 export const getCampaignEngagement = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(summarySchema)
+  .validator(summarySchema)
   .handler(async ({ data, context }): Promise<{ rows: CampaignEngagementRow[] }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { assertAdmin } = await import("@/lib/admin-check.server");

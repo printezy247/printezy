@@ -8,7 +8,7 @@ const schema = z.object({
 });
 
 export const getNextStepRecommendation = createServerFn({ method: "POST" })
-  .inputValidator(schema)
+  .validator(schema)
   .handler(async ({ data }) => {
     const { checkRateLimit } = await import("@/lib/rate-limit.server");
     const allowed = await checkRateLimit("next_step_ai", data.sessionId?.trim() || "anonymous", {

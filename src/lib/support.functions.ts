@@ -40,7 +40,7 @@ const BOT_AUTHOR = "Sarah (assistant)";
 const HUMAN_AUTHOR = "Sarah";
 
 export const sendSupportMessage = createServerFn({ method: "POST" })
-  .inputValidator(sendSchema)
+  .validator(sendSchema)
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { answerFor, entryAnswer } = await import("@/lib/bot/replies.server");
@@ -106,7 +106,7 @@ export const sendSupportMessage = createServerFn({ method: "POST" })
   });
 
 export const fetchSupportMessages = createServerFn({ method: "POST" })
-  .inputValidator(fetchSchema)
+  .validator(fetchSchema)
   .handler(async ({ data }): Promise<SupportMessage[]> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { checkRateLimit } = await import("@/lib/rate-limit.server");

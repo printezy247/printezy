@@ -10,7 +10,7 @@ const saveLeadSchema = z.object({
 });
 
 export const saveLead = createServerFn({ method: "POST" })
-  .inputValidator(saveLeadSchema)
+  .validator(saveLeadSchema)
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { checkRateLimit } = await import("@/lib/rate-limit.server");

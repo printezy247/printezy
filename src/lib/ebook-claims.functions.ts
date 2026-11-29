@@ -31,7 +31,7 @@ export const getMyEbookClaims = createServerFn({ method: "POST" })
 
 export const claimEbook = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (input: {
       slug: string;
       fullName?: string;
@@ -144,7 +144,7 @@ const EBOOK_LINK_TTL_SECONDS = 60 * 60;
  */
 export const getEbookDownloadUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { slug: string }) => {
+  .validator((input: { slug: string }) => {
     if (typeof input?.slug !== "string" || !getEbook(input.slug)) throw new Error("Unknown ebook");
     return { slug: input.slug };
   })

@@ -14,7 +14,7 @@ const authAttempt = z.discriminatedUnion("action", [
 
 /** Rate-limit auth initiation before the browser calls Supabase Auth. */
 export const checkAuthAttempt = createServerFn({ method: "POST" })
-  .inputValidator(authAttempt)
+  .validator(authAttempt)
   .handler(async ({ data }): Promise<boolean> => {
     // Google sign-in is usable before an email is known. A unique identifier
     // means that path is rate-limited by the server-observed IP bucket only.

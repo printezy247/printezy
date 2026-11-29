@@ -83,7 +83,7 @@ export const getTelegramLoginConfig = createServerFn({ method: "GET" }).handler(
  * paid for along the way.
  */
 export const signInWithTelegram = createServerFn({ method: "POST" })
-  .inputValidator(loginPayload)
+  .validator(loginPayload)
   .handler(
     async ({
       data,
@@ -131,7 +131,7 @@ export const signInWithTelegram = createServerFn({ method: "POST" })
  */
 export const linkTelegramAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(loginPayload)
+  .validator(loginPayload)
   .handler(
     async ({
       data,
@@ -216,7 +216,7 @@ export const linkTelegramAccount = createServerFn({ method: "POST" })
  *     rather than a dead end. Linking is offered on the dashboard.
  */
 export const signInWithTelegramToWebsite = createServerFn({ method: "POST" })
-  .inputValidator(loginPayload)
+  .validator(loginPayload)
   .handler(
     async ({
       data,
@@ -280,7 +280,7 @@ export const signInWithTelegramToWebsite = createServerFn({ method: "POST" })
  * in the same request, so nothing here depends on a handle being right.
  */
 export const claimCheckoutWithTelegram = createServerFn({ method: "POST" })
-  .inputValidator(loginPayload.extend({ sessionId: z.string().min(8).max(200) }))
+  .validator(loginPayload.extend({ sessionId: z.string().min(8).max(200) }))
   .handler(async ({ data }): Promise<{ ok: boolean; claimed?: number; message?: string }> => {
     const { sessionId, ...payload } = data;
     if (!(await allowTelegramLogin("telegram_claim_checkout", data.id))) {
