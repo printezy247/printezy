@@ -1,4 +1,3 @@
-import { imgProps } from "@/lib/responsive-images";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Fragment,
@@ -10,7 +9,17 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { ArrowRight, Send } from "lucide-react";
+import {
+  ArrowRight,
+  Bitcoin,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Gauge,
+  Landmark,
+  LayoutGrid,
+  Send,
+} from "lucide-react";
+import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
 import { Nav, Footer } from "@/components/landing/SiteChrome";
 import { LINKS } from "@/lib/links";
 import { BuyButton } from "@/components/BuyButton";
@@ -51,7 +60,14 @@ import { getCryptoFearGreed } from "@/lib/macro-fear-greed.functions";
 import { formatLocalTime } from "@/lib/local-time";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const macroLogo = "/__l5e/assets-v1/398fbb63-d47e-4553-8892-9dfb7bda17d4/macro-logo.png";
+const FILTER_ICONS = {
+  All: LayoutGrid,
+  Calendar: CalendarDays,
+  "Central Banks": Landmark,
+  Recession: ChartNoAxesCombined,
+  Crypto: Bitcoin,
+  Sentiment: Gauge,
+} satisfies Record<MacroFilter, typeof LayoutGrid>;
 const FOREXFACTORY = "https://www.forexfactory.com/calendar";
 
 export function macroHead(locale: PageLocale) {
@@ -851,12 +867,7 @@ export function MacroPage() {
         {/* Header */}
         <header className="flex flex-col gap-6 border-b border-border pb-7 md:flex-row md:items-end md:justify-between">
           <div className="flex items-start gap-4">
-            <img
-              {...imgProps(macroLogo)}
-              alt="MacroTrader desk"
-              className="h-14 w-14 rounded-xl border border-border bg-[#0a0c0b] object-contain p-1.5"
-              loading="lazy"
-            />
+            <EzyMapAsset product="macro-bot" glass className="size-14 shrink-0" />
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
                 {t("macro_desk_label")}
@@ -886,21 +897,24 @@ export function MacroPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 py-6">
-          {MACRO_FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                filter === f
-                  ? "border-primary bg-primary/15 text-primary"
-                  : "border-border text-body hover:border-accent/50 hover:text-foreground"
-              }`}
-            >
-              {t(FILTER_LABEL_KEY[f])}
-            </button>
-          ))}
+          {MACRO_FILTERS.map((f) => {
+            const Icon = FILTER_ICONS[f];
+            return (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                aria-pressed={filter === f}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  filter === f
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-border text-body hover:border-accent/50 hover:text-foreground"
+                }`}
+              >
+                <Icon size={16} aria-hidden="true" /> {t(FILTER_LABEL_KEY[f])}
+              </button>
+            );
+          })}
         </div>
 
         <div className="macro-desk-grid grid gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
