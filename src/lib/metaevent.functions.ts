@@ -18,7 +18,7 @@ const schema = z.object({
  * the consent gate passes; silently no-ops when the pixel isn't configured.
  */
 export const reportSiteMetaEvent = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => schema.parse(data))
+  .validator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
     const { reportSiteEvent } = await import("@/lib/bot/meta.server");
     const { checkRateLimit } = await import("@/lib/rate-limit.server");

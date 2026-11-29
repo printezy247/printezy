@@ -11,7 +11,7 @@ const adClickSchema = z.object({
 });
 
 export const recordAdClick = createServerFn({ method: "POST" })
-  .inputValidator(adClickSchema)
+  .validator(adClickSchema)
   .handler(async ({ data }) => {
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
       return { ok: false, error: "Attribution backend not configured" };

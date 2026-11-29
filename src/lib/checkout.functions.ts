@@ -17,7 +17,7 @@ const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"] as const;
 // modal that leads to Stripe and travel as checkout session metadata; the
 // account (if any) is created after payment, from this same metadata.
 export const createCheckout = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     (input: {
       sku: string;
       origin: string;
@@ -161,7 +161,7 @@ export const createCheckout = createServerFn({ method: "POST" })
   });
 
 export const getCheckoutStatus = createServerFn({ method: "POST" })
-  .inputValidator((input: { sessionId: string }) => {
+  .validator((input: { sessionId: string }) => {
     if (typeof input?.sessionId !== "string" || !/^cs_[A-Za-z0-9_]+$/.test(input.sessionId)) {
       throw new Error("Invalid session id");
     }

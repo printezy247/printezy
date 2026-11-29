@@ -65,7 +65,7 @@ export const getEzyAiHistory = createServerFn({ method: "GET" }).handler(
 );
 
 export const getEzyAiSignal = createServerFn({ method: "GET" })
-  .inputValidator((input: { externalId: string }) => {
+  .validator((input: { externalId: string }) => {
     const id = String(input?.externalId ?? "")
       .trim()
       .slice(0, 120);

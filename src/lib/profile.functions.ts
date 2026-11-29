@@ -43,7 +43,7 @@ const CAPITAL_RANGES = ["under_1k", "1k_10k", "10k_plus"] as const;
 
 export const saveMyProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (input: {
       fullName: string;
       telegramUsername: string;

@@ -11,7 +11,7 @@ import { detectStripeEnv } from "@/lib/stripe.server";
  */
 export const reconcilePurchases = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { daysBack?: unknown; limit?: unknown; fulfill?: unknown }) => ({
+  .validator((input: { daysBack?: unknown; limit?: unknown; fulfill?: unknown }) => ({
     daysBack:
       typeof input?.daysBack === "number"
         ? Math.min(Math.max(Math.floor(input.daysBack), 1), 30)
