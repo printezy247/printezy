@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { MotionControl } from "./MotionControl";
-import type { Locale } from "@/lib/locale-constants";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
@@ -92,19 +90,14 @@ export function GoldenMascot({
   className = "",
   label = "Golden mascot",
   framing = "hero",
-  locale,
 }: {
   className?: string;
   label?: string;
-  framing?: "hero" | "mark" | "hub" | "stage";
-  locale?: Locale;
+  framing?: "hero" | "mark" | "hub";
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const [webglFailed, setWebglFailed] = useState(false);
   const [webglReady, setWebglReady] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [fixedPose, setFixedPose] = useState(false);
-  const syncPlaybackRef = useRef<(playing: boolean) => void>(undefined);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fixedTimeRef = useRef<number | null>(null);
@@ -114,16 +107,26 @@ export function GoldenMascot({
     const raw = new URLSearchParams(window.location.search).get("t");
     const v = raw === null ? NaN : Number(raw);
     fixedTimeRef.current = Number.isFinite(v) ? v : null;
-    setFixedPose(fixedTimeRef.current !== null);
+  }, []);
+
+  // Pause the render loop entirely when the element is off-screen.
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+    if (typeof IntersectionObserver === "undefined") {
+      root.style.setProperty("--mascot-inview", "1");
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([e]) => root.style.setProperty("--mascot-inview", e.isIntersecting ? "1" : "0"),
+      { threshold: 0.05 },
+    );
+    obs.observe(root);
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
-    if (
-      webglFailed ||
-      reducedMotion ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (webglFailed || reducedMotion) return;
     const root = containerRef.current;
     const canvas = canvasRef.current;
     if (!root || !canvas) return;
@@ -132,7 +135,7 @@ export function GoldenMascot({
     const smoothPointer = { x: 0, y: 0 };
     let smoothScroll = 0;
     let raf = 0;
-    let time = CLEAN_POSE_TIME;
+    let time = 0;
     let disposed = false;
     const motionOn = fixedTimeRef.current === null;
 
@@ -140,9 +143,6 @@ export function GoldenMascot({
     let scene: THREE.Scene;
     let camera: THREE.PerspectiveCamera;
     let redraw: (() => void) | undefined;
-    let frameModel: (() => void) | undefined;
-    let syncVisibility: (() => void) | undefined;
-    let observer: IntersectionObserver | undefined;
     const onContextLost = () => setWebglFailed(true);
     canvas.addEventListener("webglcontextlost", onContextLost);
 
@@ -164,7 +164,6 @@ export function GoldenMascot({
       const w = root.clientWidth || 1;
       const h = root.clientHeight || 1;
       camera.aspect = w / h;
-      frameModel?.();
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
       redraw?.();
@@ -221,34 +220,23 @@ export function GoldenMascot({
           modelRoot.position.copy(center).negate();
           modelRoot.add(mascot);
 
-          frameModel = () => {
-            if (framing === "stage") {
-              const distance = (radius * 3.5) / Math.min(camera.aspect, 1);
-              camera.position.set(distance * 0.08, distance * 0.23, distance);
-              camera.lookAt(0, radius * 0.08, 0);
-            } else if (framing === "mark") {
-              // Tight, centered framing for a header tile.
-              camera.position.set(0, radius * 0.52, radius * 3.6);
-              camera.lookAt(0, 0, 0);
-            } else if (framing === "hub") {
-              // Leave room for the polar grid and the road in the foreground.
-              const distance = (radius * 4.2) / Math.min(camera.aspect, 1);
-              camera.position.set(distance * 0.18, distance * 0.36, distance);
-              camera.lookAt(0, radius * 0.05, 0);
-            } else {
-              const isWide = (root.clientWidth || 0) >= 900;
-              const isNarrow = (root.clientWidth || 0) < 900;
-              const xOffset = isWide ? radius * 0.6 : 0;
-              const zoomOut = isNarrow ? 1.9 : 1;
-              camera.position.set(
-                xOffset,
-                radius * (isNarrow ? 0.62 : 0.35),
-                radius * 2.6 * zoomOut,
-              );
-              camera.lookAt(xOffset, isNarrow ? radius * 0.18 : 0, 0);
-            }
-          };
-          frameModel();
+          if (framing === "mark") {
+            // Tight, centered framing for a header tile.
+            camera.position.set(0, radius * 0.52, radius * 3.6);
+            camera.lookAt(0, 0, 0);
+          } else if (framing === "hub") {
+            // Leave room for the polar grid and the road in the foreground.
+            const distance = (radius * 4.2) / Math.min(camera.aspect, 1);
+            camera.position.set(distance * 0.18, distance * 0.36, distance);
+            camera.lookAt(0, radius * 0.05, 0);
+          } else {
+            const isWide = (root.clientWidth || 0) >= 900;
+            const isNarrow = (root.clientWidth || 0) < 900;
+            const xOffset = isWide ? radius * 0.6 : 0;
+            const zoomOut = isNarrow ? 1.9 : 1;
+            camera.position.set(xOffset, radius * (isNarrow ? 0.62 : 0.35), radius * 2.6 * zoomOut);
+            camera.lookAt(xOffset, isNarrow ? radius * 0.18 : 0, 0);
+          }
           camera.near = radius / 100;
           camera.far = radius * 100;
           camera.updateProjectionMatrix();
@@ -261,41 +249,18 @@ export function GoldenMascot({
           redraw();
 
           let prev = performance.now();
-          let visible = typeof IntersectionObserver === "undefined";
-          let playing = true;
           const tick = (now: number) => {
+            if (disposed) return;
+            raf = requestAnimationFrame(tick);
             const dt = Math.min((now - prev) / 1000, 0.1);
             prev = now;
+            const visible = root.style.getPropertyValue("--mascot-inview") === "1";
+            if (!visible || document.hidden) return;
             time += dt;
             animator(time, dt);
-            redraw?.();
-            raf = requestAnimationFrame(tick);
+            renderer.render(scene, camera);
           };
-          syncVisibility = () => {
-            if (motionOn && playing && visible && !document.hidden) {
-              if (!raf) {
-                prev = performance.now();
-                raf = requestAnimationFrame(tick);
-              }
-            } else {
-              cancelAnimationFrame(raf);
-              raf = 0;
-            }
-          };
-          setPlaying(motionOn);
-          syncPlaybackRef.current = (next) => {
-            playing = next;
-            syncVisibility?.();
-          };
-          if (typeof IntersectionObserver !== "undefined") {
-            observer = new IntersectionObserver(([entry]) => {
-              visible = entry.isIntersecting;
-              syncVisibility?.();
-            });
-            observer.observe(root);
-          }
-          document.addEventListener("visibilitychange", syncVisibility);
-          syncVisibility();
+          if (motionOn) raf = requestAnimationFrame(tick);
           setWebglReady(true);
         },
         undefined,
@@ -504,13 +469,12 @@ export function GoldenMascot({
         smoothPointer.x += (pointer.x - smoothPointer.x) * follow;
         smoothPointer.y += (pointer.y - smoothPointer.y) * follow;
         const scrollTarget = clamp01(
-          framing === "stage" ? 0 : window.scrollY / Math.max(1, window.innerHeight),
+          typeof window !== "undefined" ? window.scrollY / Math.max(1, window.innerHeight) : 0,
         );
         smoothScroll += (scrollTarget - smoothScroll) * follow;
 
-        object.position.y =
-          baseY + (framing === "stage" ? 0.035 * Math.sin(t * 1.15) : -0.012 * wave(t, 6));
-        object.rotation.y = framing === "stage" ? 0.22 * Math.sin(t * 0.7) : 0.6 * smoothScroll;
+        object.position.y = baseY - 0.012 * wave(t, 6);
+        object.rotation.y = 0.6 * smoothScroll;
         if (torso) torso.scale.setScalar(1 + 0.015 * wave(t, 4));
 
         sampleGaze(c, gaze);
@@ -557,9 +521,6 @@ export function GoldenMascot({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      observer?.disconnect();
-      if (syncVisibility) document.removeEventListener("visibilitychange", syncVisibility);
-      syncPlaybackRef.current = undefined;
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointercancel", onLeave);
@@ -574,54 +535,35 @@ export function GoldenMascot({
   }, [webglFailed, reducedMotion, framing]);
 
   return (
-    <>
-      <div
-        className={`golden-mascot ${className}`}
-        ref={containerRef}
-        role="img"
-        aria-label={label}
-      >
-        {webglFailed || reducedMotion ? (
-          <img
-            src={POSTER}
-            alt=""
-            decoding="async"
-            loading="eager"
-            className="golden-mascot__poster"
+    <div className={`golden-mascot ${className}`} ref={containerRef} role="img" aria-label={label}>
+      {webglFailed || reducedMotion ? (
+        <img
+          src={POSTER}
+          alt=""
+          decoding="async"
+          loading="eager"
+          className="golden-mascot__poster"
+        />
+      ) : (
+        <>
+          <canvas
+            ref={canvasRef}
+            className={`golden-mascot__canvas ${webglReady ? "golden-mascot__canvas--ready" : ""}`}
+            aria-hidden="true"
           />
-        ) : (
-          <>
-            <canvas
-              ref={canvasRef}
-              className={`golden-mascot__canvas ${webglReady ? "golden-mascot__canvas--ready" : ""}`}
-              aria-hidden="true"
-            />
-            {!webglReady && (
-              <div className="golden-mascot__poster-placeholder" aria-hidden="true">
-                <img
-                  src={POSTER}
-                  alt=""
-                  decoding="async"
-                  loading="eager"
-                  className="golden-mascot__poster"
-                />
-              </div>
-            )}
-          </>
-        )}
-      </div>
-      {locale && webglReady && !reducedMotion && !fixedPose && (
-        <div className="marketing-loop__control">
-          <MotionControl
-            locale={locale}
-            playing={playing}
-            onToggle={() => {
-              syncPlaybackRef.current?.(!playing);
-              setPlaying(!playing);
-            }}
-          />
-        </div>
+          {!webglReady && (
+            <div className="golden-mascot__poster-placeholder" aria-hidden="true">
+              <img
+                src={POSTER}
+                alt=""
+                decoding="async"
+                loading="eager"
+                className="golden-mascot__poster"
+              />
+            </div>
+          )}
+        </>
       )}
-    </>
+    </div>
   );
 }

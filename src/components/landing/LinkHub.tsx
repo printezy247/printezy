@@ -66,7 +66,7 @@ export function LinkHub({ initialMembers }: { initialMembers: number }) {
                 className={`hub-destination group flex items-center gap-3 border transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${index === 0 ? "hub-destination--primary border-primary/60" : "border-border"}`}
               >
                 <span className="grid shrink-0 place-items-center">
-                  <EzyMapAsset product={product} glass className="hub-product-icon" />
+                  <EzyMapAsset product={product} className="hub-product-icon" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{label}</span>

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import mt5LogoAsset from "@/assets/mt5-logo.png";
 import { BuyButton } from "@/components/BuyButton";
-import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
 import { formatUsd, getCatalogItem } from "@/lib/catalog";
 import { goTrack } from "@/lib/analytics";
 import { useTranslation } from "@/lib/i18n";
@@ -112,15 +111,12 @@ function TvCard({ product }: { product: TvProduct }) {
       id={product.id}
       className="glass-card card-lift relative flex h-full scroll-mt-24 flex-col rounded-xl p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <EzyMapAsset product="pro" glass className="size-11" loading="lazy" />
-        {product.highlightKey && (
-          <span className="rounded-md bg-accent/10 px-2 py-1 text-xs font-semibold text-accent">
-            {t(product.highlightKey)}
-          </span>
-        )}
-      </div>
-      <h3 className="mt-3 text-lg font-semibold">{product.name}</h3>
+      {product.highlightKey ? (
+        <span className="absolute right-4 top-4 rounded-full border border-[rgba(201,161,58,0.45)] bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent">
+          {t(product.highlightKey)}
+        </span>
+      ) : null}
+      <h3 className="pr-24 text-lg font-semibold">{product.name}</h3>
       <p className="mt-2 text-sm text-body">{t(product.taglineKey)}</p>
       <ul className="mt-4 flex-1 space-y-2.5">
         {product.bulletKeys.map((bk) => (
@@ -149,15 +145,12 @@ function Mt5Card({ product }: { product: Mt5Product }) {
       id={product.id}
       className="glass-card card-lift relative flex h-full scroll-mt-24 flex-col rounded-xl p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <EzyMapAsset product="calculators" glass className="size-11" loading="lazy" />
-        {product.highlightKey && (
-          <span className="rounded-md bg-accent/10 px-2 py-1 text-xs font-semibold text-accent">
-            {t(product.highlightKey)}
-          </span>
-        )}
-      </div>
-      <h3 className="mt-3 text-lg font-semibold">{product.name}</h3>
+      {product.highlightKey ? (
+        <span className="absolute right-4 top-4 rounded-full border border-[rgba(201,161,58,0.45)] bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent">
+          {t(product.highlightKey)}
+        </span>
+      ) : null}
+      <h3 className="pr-24 text-lg font-semibold">{product.name}</h3>
       <p className="mt-2 text-sm text-body">{t(product.taglineKey)}</p>
       <ul className="mt-4 space-y-2.5">
         {product.bulletKeys.map((bk) => (
@@ -168,14 +161,14 @@ function Mt5Card({ product }: { product: Mt5Product }) {
         ))}
       </ul>
 
-      <div className="mt-5 flex rounded-lg border border-border bg-muted p-1">
+      <div className="mt-5 flex rounded-lg border border-border bg-[#0a0c0b] p-1">
         {(Object.keys(TERM_LABEL_KEY) as Term[]).map((tm) => (
           <button
             key={tm}
             type="button"
             aria-pressed={term === tm}
             onClick={() => setTerm(tm)}
-            className={`min-h-11 flex-1 rounded-md px-1 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+            className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
               term === tm
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"

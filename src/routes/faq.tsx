@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowLeft, CircleHelp } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Faq } from "@/components/landing/FaqSection";
 import { Nav, Footer } from "@/components/landing/SiteChrome";
 import { trackPageLoad, trackEngagement } from "@/lib/analytics";
@@ -59,10 +59,7 @@ export function FaqPage() {
           </a>
           {/* The page's own h1. <Faq /> renders the section heading as an h2,
               so without this the document jumped straight to a subheading. */}
-          <h1 className="mt-6 flex items-center gap-3 text-3xl sm:text-4xl">
-            <CircleHelp size={28} className="shrink-0 text-primary" aria-hidden="true" />
-            {t("footer_faq")}
-          </h1>
+          <h1 className="mt-6 text-3xl sm:text-4xl">{t("footer_faq")}</h1>
         </div>
         <Faq />
       </main>

@@ -57,15 +57,6 @@ describe("rebuilt marketing journeys", () => {
       renderToStaticMarkup(<FeatureStory />),
       "text/html",
     );
-    const mascotPoster = doc.querySelector(".home-features__mascot img");
-    expect(mascotPoster?.getAttribute("src")).toBe("/assets/3d/mascot-poster-light.webp");
-    expect(mascotPoster?.getAttribute("loading")).toBe("lazy");
-    expect(
-      doc.querySelector(".home-features__mascot canvas, .home-features__mascot video"),
-    ).toBeNull();
-    for (const image of doc.querySelectorAll("img")) {
-      expect(existsSync(`public${image.getAttribute("src")}`)).toBe(true);
-    }
     expect(doc.querySelector("#signal-demo")?.textContent).toContain(
       translations.en.hero_disclaimer,
     );

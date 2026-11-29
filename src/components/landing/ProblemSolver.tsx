@@ -84,10 +84,7 @@ function ProblemCard({ item, index }: { item: Problem; index: number }) {
   return (
     <Reveal delay={index * 0.06}>
       <article
-        onClick={() => {
-          setPinned((v) => !v);
-          goTrack(item.event);
-        }}
+        onClick={() => { setPinned((v) => !v); goTrack(item.event); }}
         tabIndex={0}
         role="button"
         aria-expanded={hovered}
@@ -103,12 +100,8 @@ function ProblemCard({ item, index }: { item: Problem; index: number }) {
             ? "border-primary/50 bg-surface-elevated shadow-[0_0_30px_-8px_rgba(47,191,113,0.3)]"
             : "border-border bg-card hover:border-accent/40"
         }`}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setHover(true);
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === "mouse") setHover(false);
-        }}
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+        onPointerLeave={(e) => { if (e.pointerType === "mouse") setHover(false); }}
       >
         {/* Top accent bar that transitions from destructive gold to primary green */}
         <div
@@ -144,7 +137,9 @@ function ProblemCard({ item, index }: { item: Problem; index: number }) {
             {/* The problem — visible always, struck through when solved */}
             <p
               className={`text-sm leading-relaxed transition-all duration-300 ${
-                hovered ? "text-muted-foreground/50 line-through decoration-accent/40" : "text-body"
+                hovered
+                  ? "text-muted-foreground/50 line-through decoration-accent/40"
+                  : "text-body"
               }`}
             >
               {item.problem}

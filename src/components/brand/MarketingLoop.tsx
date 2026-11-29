@@ -17,36 +17,18 @@ export function MarketingLoop({
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const [playing, setPlaying] = useState(false);
-  const [motionOverride, setMotionOverride] = useState<boolean>();
 
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || failed) return;
-    let visible = typeof IntersectionObserver === "undefined";
-    const syncPlayback = () => {
-      const motion =
-        motionOverride ??
-        (!reducedMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      if (visible && !document.hidden && motion) void video.play().catch(() => {});
-      else video.pause();
-    };
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? undefined
-        : new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            syncPlayback();
-          });
-    observer?.observe(video);
-    syncPlayback();
-    document.addEventListener("visibilitychange", syncPlayback);
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", syncPlayback);
-    };
-  }, [failed, reducedMotion, motionOverride]);
+    if (!video) return;
+    if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => {});
+  }, [reducedMotion]);
 
   return (
     <div className={`marketing-loop ${className}`}>
@@ -74,7 +56,12 @@ export function MarketingLoop({
           <MotionControl
             locale={locale}
             playing={playing}
-            onToggle={() => setMotionOverride(!playing)}
+            onToggle={() => {
+              const video = videoRef.current;
+              if (!video) return;
+              if (video.paused) void video.play().catch(() => {});
+              else video.pause();
+            }}
           />
         </div>
       )}

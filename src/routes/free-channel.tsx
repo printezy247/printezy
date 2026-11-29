@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
 import { useState } from "react";
 import { Send, Check, ArrowLeft, Users, ShieldCheck, Clock, Zap } from "lucide-react";
 import { saveLead } from "@/lib/leads.functions";
@@ -84,7 +83,9 @@ export function FreeChannelPage() {
         <main className="flex flex-1 flex-col items-center justify-center py-12">
           <div className="w-full max-w-xl">
             <div className="rounded-2xl border border-border bg-card p-6 shadow-elevated motion-safe:animate-[fc-rise_0.5s_ease-out] sm:p-10">
-              <EzyMapAsset product="channel" glass className="mb-5 size-14" />
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                <Send className="h-6 w-6" />
+              </div>
               <h1 className="text-2xl sm:text-3xl">{t("fc_title")}</h1>
               <p className="mt-3 text-body">{t("fc_subtitle")}</p>
 

@@ -11,7 +11,6 @@ import {
   ChartLine,
 } from "lucide-react";
 import { MotionControl } from "@/components/brand/MotionControl";
-import { MascotStage } from "@/components/brand/MascotStage";
 import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
 import { Button } from "@/components/ui/button";
 import { goTrack } from "@/lib/analytics";
@@ -22,9 +21,9 @@ import { useXauUsdPrice } from "@/lib/use-xauusd-price";
 import { Section, SectionHeading } from "./primitives";
 
 const BENEFITS = [
-  ["ticker", "feature_signals_title", "feature_signals_body"],
-  ["ebooks", "feature_education_title", "feature_education_body"],
-  ["miniapp", "feature_mobile_title", "feature_mobile_body"],
+  ["feature_signals_title", "feature_signals_body"],
+  ["feature_education_title", "feature_education_body"],
+  ["feature_mobile_title", "feature_mobile_body"],
 ] as const;
 
 const SETUPS = [
@@ -120,7 +119,9 @@ export function FeatureStory() {
   const { t, locale } = useTranslation();
   const livePrice = useXauUsdPrice();
   const [sampleIndex, setSampleIndex] = useState(0);
+  const [orbitPlaying, setOrbitPlaying] = useState(true);
   const [flowPlaying, setFlowPlaying] = useState(true);
+  const [activeProduct, setActiveProduct] = useState(0);
   const sample = SETUPS[sampleIndex];
   // Re-anchor each setup's levels on the live XAU/USD price from the price strip.
   const anchor = livePrice ?? DEMO.entry;
@@ -133,19 +134,35 @@ export function FeatureStory() {
     <>
       <Section id="features">
         <SectionHeading eyebrow={t("features_eyebrow")} title={t("features_title")} />
-        <div className="home-features">
-          <MascotStage locale={locale} />
-          <div className="home-benefits">
-            {BENEFITS.map(([art, title, body]) => (
-              <div key={title}>
-                <EzyMapAsset product={art} glass className="size-14" loading="lazy" />
-                <div>
-                  <h3 className="text-xl font-bold">{t(title)}</h3>
-                  <p className="mt-1 text-body">{t(body)}</p>
-                </div>
-              </div>
-            ))}
+        <div className="home-orbit" data-playing={orbitPlaying}>
+          <div className="home-orbit__track home-orbit__track--outer" aria-hidden="true" />
+          <div className="home-orbit__track home-orbit__track--inner" aria-hidden="true" />
+          <EzyMapAsset logo="gold" className="home-orbit__mark" loading="lazy" />
+          {(["channel", "bot", "pro", "miniapp", "macro-bot", "calculators"] as const).map(
+            (product) => (
+              <EzyMapAsset
+                key={product}
+                product={product}
+                className="home-orbit__item"
+                loading="lazy"
+              />
+            ),
+          )}
+          <div className="home-hero__motion">
+            <MotionControl
+              locale={locale}
+              playing={orbitPlaying}
+              onToggle={() => setOrbitPlaying((playing) => !playing)}
+            />
           </div>
+        </div>
+        <div className="home-benefits">
+          {BENEFITS.map(([title, body]) => (
+            <div key={title}>
+              <h3 className="text-xl font-bold">{t(title)}</h3>
+              <p className="mt-2 text-body">{t(body)}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -201,7 +218,7 @@ export function FeatureStory() {
                   ["features_story_flow_tp1", levels.target],
                 ] as const
               ).map(([key, value]) => (
-                <div key={key} className="home-diagram__level min-w-0 p-2">
+                <div key={key} className="min-w-0 rounded-md bg-background p-2">
                   <dt className="text-xs text-muted-foreground">{t(key)}</dt>
                   <dd className="mt-1 font-mono font-bold" dir="ltr">
                     {value.toFixed(2)}
@@ -256,33 +273,56 @@ export function FeatureStory() {
           title={t("products_title")}
           subtitle={t("products_subtitle")}
         />
-        <div className="home-products">
-          {PRODUCTS.map(({ art, title, body, features, href, cta }) => (
-            <article className="home-product" key={art}>
-              <EzyMapAsset product={art} glass className="home-product__art" loading="lazy" />
-              <h3 className="mt-3 text-lg font-semibold">{t(title)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">{t(body)}</p>
-              <ul className="my-4 space-y-2 text-sm">
-                {features.map((feature) => (
-                  <li className="flex gap-2" key={feature}>
-                    <Check size={16} className="shrink-0 text-primary" aria-hidden="true" />
-                    {t(feature)}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                asChild
-                size="sm"
-                variant="outline"
-                className="mt-auto self-start whitespace-normal text-start"
+        <div className="home-products" data-active={activeProduct}>
+          {PRODUCTS.map(({ art, title, body, features, href, cta }, index) => (
+            <article
+              className="home-product"
+              key={art}
+              data-active={activeProduct === index}
+              onPointerEnter={(event) => {
+                if (
+                  event.pointerType === "mouse" &&
+                  !event.currentTarget.parentElement?.querySelector(
+                    ".home-product__details:focus-within",
+                  )
+                )
+                  setActiveProduct(index);
+              }}
+            >
+              <button
+                type="button"
+                className="home-product__select"
+                aria-expanded={activeProduct === index}
+                aria-controls={`product-${art}`}
+                onClick={() => setActiveProduct(index)}
               >
-                <a
-                  href={href === "/pricing" ? href : localizePath(href, locale)}
-                  onClick={() => goTrack(`home_product_${art}`)}
-                >
-                  {t(cta)} <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
-                </a>
-              </Button>
+                <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+                <EzyMapAsset product={art} className="home-product__art" loading="lazy" />
+                <span className="home-product__title">{t(title)}</span>
+              </button>
+              <div
+                className="home-product__details"
+                id={`product-${art}`}
+                inert={activeProduct !== index}
+              >
+                <p className="text-sm leading-relaxed text-body">{t(body)}</p>
+                <ul className="my-4 space-y-2 text-sm">
+                  {features.map((feature) => (
+                    <li className="flex gap-2" key={feature}>
+                      <Check size={16} className="shrink-0 text-primary" aria-hidden="true" />
+                      {t(feature)}
+                    </li>
+                  ))}
+                </ul>
+                <Button asChild size="sm" variant="outline" className="mt-auto self-start">
+                  <a
+                    href={href === "/pricing" ? href : localizePath(href, locale)}
+                    onClick={() => goTrack(`home_product_${art}`)}
+                  >
+                    {t(cta)} <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
             </article>
           ))}
         </div>
@@ -295,7 +335,7 @@ export function HomeCloser() {
   const { t, locale } = useTranslation();
   return (
     <Section id="get-started" className="home-closer text-center">
-      <EzyMapAsset logo="mark" className="mx-auto size-20" loading="lazy" />
+      <EzyMapAsset logo="gold" className="mx-auto size-24" loading="lazy" />
       <h2 className="home-closer__title">{t("final_title")}</h2>
       <p className="mx-auto mt-4 max-w-xl text-body">{t("features_story_closer_body")}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">

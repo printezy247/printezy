@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowRight, Send, ShieldCheck } from "lucide-react";
-import { EzyMapAsset } from "@/components/brand/EzyMapAsset";
+import { ArrowRight, Send, ShieldCheck, Zap } from "lucide-react";
 import { Nav, Footer } from "@/components/landing/SiteChrome";
 import { LINKS } from "@/lib/links";
 import { Tools } from "@/components/landing/Tools";
@@ -43,7 +42,9 @@ export function IndicatorsPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="max-w-3xl">
-          <EzyMapAsset product="pro" glass className="size-14" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
+            <Zap className="h-3.5 w-3.5 text-primary" /> {t("indicators_desk_label")}
+          </span>
           <h1 className="mt-4 text-3xl sm:text-4xl">{t("indicators_title")}</h1>
           <p className="mt-3 text-sm text-body sm:text-base">{t("indicators_subtitle")}</p>
           <div className="mt-6 flex flex-wrap gap-3">

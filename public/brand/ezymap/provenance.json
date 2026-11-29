@@ -3,7 +3,6 @@
   "revision": "80a753f808ed4a46e68906fc07fa9e1949502e1a",
   "version": "2.4.0",
   "sourcePrefix": "assets/",
-  "glassArtworkRevision": "629d863257db0bbb56fcd74d6dffbdf0961de3a1",
   "files": [
     "logos/ezymap-mark-hero.svg",
     "logos/ezymap-hero-fintech.svg",
@@ -28,15 +27,6 @@
     "products/ezymap-ebooks-icon-animated.svg",
     "products/ezymap-ebooks-icon-extrude.svg",
     "products/ezymap-macro-bot-icon-animated.svg",
-    "products/ezymap-macro-bot-icon-extrude.svg",
-    "products/ezymap-bot-icon-glass.svg",
-    "products/ezymap-calculators-icon-glass.svg",
-    "products/ezymap-channel-icon-glass.svg",
-    "products/ezymap-ebooks-icon-glass.svg",
-    "products/ezymap-exchanges-icon-glass.svg",
-    "products/ezymap-macro-bot-icon-glass.svg",
-    "products/ezymap-miniapp-icon-glass.svg",
-    "products/ezymap-pro-icon-glass.svg",
-    "products/ezymap-ticker-icon-glass.svg"
+    "products/ezymap-macro-bot-icon-extrude.svg"
   ]
 }
