@@ -31,7 +31,7 @@ describe("rebuilt marketing journeys", () => {
     state.locale = locale;
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(<LaunchHero />), "text/html");
     expect(doc.querySelector("h1")?.textContent).toBe("EzyMap ALGO");
-    const video = doc.querySelector("video");
+    const video = doc.querySelector("#hero video");
     expect(video?.hasAttribute("muted")).toBe(true);
     expect(video?.getAttribute("poster")).toBe("/ezymap-chart-desk.webp");
     expect(video?.querySelector("source")?.getAttribute("src")).toBe("/ezymap-hero-revised.mp4");
@@ -83,7 +83,7 @@ describe("rebuilt marketing journeys", () => {
     const poster = doc
       .querySelector(".hub-mascot-stage .golden-mascot__poster")
       ?.getAttribute("src");
-    expect(poster).toBe("/assets/3d/mascot-poster-light.webp");
+    expect(poster).toBe("/assets/3d/mascot-hero-poster.webp");
     expect(existsSync(`public${poster}`)).toBe(true);
     const teaser = doc.querySelector(".hub-coming-soon");
     expect(teaser?.textContent).toContain("Coming soon");
