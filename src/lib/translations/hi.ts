@@ -136,29 +136,34 @@ const hi: Record<TranslationKey, string> = {
   pricing_eyebrow: "पैकेज",
   pricing_title: "स्पष्टता से शुरू करें। तैयार होने पर अपग्रेड करें।",
   pricing_subtitle:
-    "सभी स्तर हमारे बॉट के ज़रिए दाखिला लेते हैं। मुफ़्त एक्सेस चाहिए? Vantage Markets के ज़रिए सक्रिय करें: कार्ड की ज़रूरत नहीं।",
+    "एकमुश्त भुगतान से आजीवन एक्सेस खरीदें, या IB 151787 के तहत Versus Trade खाते से @EzyRegisterBot पर आवेदन करें। ब्रोकर वाले आवेदन की मंज़ूरी ज़रूरी है।",
   pricing_duration_note:
     "हर पैकेज एक ही भुगतान है। कोई सदस्यता नहीं, कुछ भी ऑटो-रिन्यू नहीं होता। MT5 टूल्स और EzyAI PRO अवधि (1, 6 या 12 महीने) के अनुसार लाइसेंस्ड हैं।",
   pricing_most_popular: "सबसे लोकप्रिय",
-  pricing_free_alt: "या Vantage सक्रियण से मुफ़्त एक्सेस",
-  pricing_cta: "अभी दाखिला लें",
-  tier_beginner_blurb: "आवश्यक signals से शुरुआत करें",
-  tier_beginner_f1: "हमारे {memberCount} ट्रेडर समुदाय में शामिल हों",
-  tier_beginner_f2: "दैनिक signals और शिक्षा",
-  tier_beginner_f3: "सार्वजनिक चैनल एक्सेस",
-  tier_pro_blurb: "Scalp मास्टरी signals",
-  tier_pro_f1: "M5 timeframe रणनीतियाँ",
-  tier_pro_f2: "रीयल-टाइम अलर्ट",
-  tier_premium_blurb: "अल्फा एज signals",
-  tier_premium_f1: "M15-M30 intraday",
-  tier_premium_f2: "एडवांस्ड एनालिसिस",
-  tier_premium_f3: "प्राथमिकता सहायता",
-  tier_elite_blurb: "पूरा सुइट",
-  tier_elite_f1: "सभी indicators शामिल",
-  tier_elite_f2: "जैक के साथ 1-ऑन-1 कोचिंग",
-  tier_elite_f3: "कस्टम रणनीतियाँ",
-  tier_elite_f4: "प्रीमियम सहायता",
-  tier_enroll_via_bot: "हमारे बॉट के ज़रिए दाखिला लें",
+  pricing_free_alt: "Versus Trade के ज़रिए आवेदन करें",
+  pricing_broker_disclosure:
+    "हमारे रेफ़रल लिंक से Versus Trade खाता खोलने पर हमें कमीशन मिल सकता है।",
+  pricing_broker_steps:
+    "@EzyRegisterBot में खाता खोलने का विकल्प चुनें। नया खाता बनाएँ या मौजूदा Versus Trade खाते के लिए अपना IB बदलें। खाता IB 151787 से जुड़ने के बाद पैकेज मेनू खोलें, स्तर चुनें और समीक्षा के लिए ज़रूरी विवरण और, जहाँ लागू हो, जमा का प्रमाण भेजें।",
+  pricing_broker_requirement: "Versus Trade की पात्रता —",
+  pricing_cta: "आजीवन एक्सेस खरीदें",
+  tier_beginner_blurb: "ब्रोकर खाते में जमा ज़रूरी नहीं",
+  tier_beginner_f1: "Technical Analysis और Mapping Like A Pro ई-बुक",
+  tier_beginner_f2: "TradingView के लिए EzyMap Lite",
+  tier_includes_beginner: "Beginner की सभी सुविधाएँ",
+  tier_pro_blurb: "ब्रोकर खाते में किसी भी राशि का जमा",
+  tier_pro_f1: "EzyScalper के निजी M1 और M5 सिग्नल",
+  tier_pro_f2: "MT5 Currency Strength Meter",
+  tier_premium_blurb: "Standard Plus खाते में कम से कम US$100 जमा",
+  tier_premium_f1: "M1–H4 सिग्नल के साथ TradingView के लिए EzyMap Pro",
+  tier_premium_f2: "MT5 Auto TPSL और MTF Bias",
+  tier_premium_f3: "EzyIntraday के निजी M15 और M30 सिग्नल",
+  tier_elite_blurb: "Standard Plus खाते में कम से कम US$300 जमा",
+  tier_elite_f1: "Drawdown Guardian और Bulk Close सहित MT5 टूल",
+  tier_elite_f2: "Ezy Elite Circle में Jack से व्यक्तिगत सहायता",
+  tier_elite_f3: "EzySwing के निजी H1 और H4 सिग्नल",
+  tier_includes_premium: "Premium की सभी सुविधाएँ",
+  tier_includes_pro: "Pro की सभी सुविधाएँ",
   footer_track_record: "ट्रैक रिकॉर्ड",
   footer_faq: "सामान्य प्रश्न",
   products_eyebrow: "उत्पाद",
@@ -240,16 +245,17 @@ const hi: Record<TranslationKey, string> = {
   faq_g1_q4: "क्या मुझे ट्रेडिंग अनुभव चाहिए?",
   faq_g1_a4:
     "नहीं। हमारा शिक्षा चैनल हर चीज़ चरण दर चरण सिखाता है। मुफ़्त चैनल से शुरू करें और सीखते जाएं।",
+  faq_existing_broker_account: "क्या आपके पास पहले से Versus Trade खाता है?",
   faq_g1_q5: "मुझे कौन सा ब्रोकर इस्तेमाल करना चाहिए?",
   faq_g1_a5:
-    "हम Vantage Markets (हमारे एफिलिएट पार्टनर) की सिफारिश करते हैं, लेकिन आपके भरोसेमंद कोई भी ब्रोकर हमारे रूटीन के साथ काम करेगा।",
+    "ब्रोकर वाले पैकेज एक्सेस के लिए Versus Trade, IB 151787 के तहत हमारा पार्टनर है। सीधे खरीदने के लिए Versus Trade खाते की ज़रूरत नहीं है।",
   faq_group2_title: "मूल्य निर्धारण स्तर",
   faq_g2_q1: "क्या कोई मुफ़्त विकल्प है?",
   faq_g2_a1:
-    "नमूना signals और शिक्षा के लिए हमारे मुफ़्त टेलीग्राम चैनल में शामिल हों। आप Vantage Markets खाता सक्रिय करके किसी भी पेड टियर को मुफ़्त में अनलॉक भी कर सकते हैं, कार्ड की ज़रूरत नहीं। $29 का एक बार भुगतान वाला Beginner टियर पेड entry पॉइंट है, एक बार भुगतान, कोई ऑटो-रिन्यूअल नहीं।",
+    "सार्वजनिक Telegram चैनल मुफ़्त है। पैकेज के लिए @EzyRegisterBot पर Versus Trade IB 151787 के तहत आवेदन करें। Beginner के लिए जमा नहीं चाहिए, Pro के लिए कोई भी जमा, और Premium व Elite के लिए Standard Plus खाते में क्रमशः कम से कम US$100 और US$300 चाहिए। मंज़ूरी ज़रूरी है।",
   faq_g2_q2: "Pro, Premium और Elite में क्या शामिल है?",
   faq_g2_a2:
-    "Pro ($49) पूरा signal फीड और indicators जोड़ता है। Premium ($99) macro व फंडामेंटल डेस्क और प्राथमिकता सहायता जोड़ता है। Elite ($299) जैक की व्यक्तिगत रूटीन, 1-ऑन-1 ऑनबोर्डिंग और बाकी सब कुछ जोड़ता है।",
+    "Pro में EzyScalper और MT5 Currency Strength Meter जुड़ते हैं। Premium में EzyIntraday, EzyMap Pro, Auto TPSL और MTF Bias जुड़ते हैं। Elite में EzySwing, और MT5 टूल और Jack की व्यक्तिगत सहायता शामिल हैं। आजीवन कीमतें Beginner US$29, Pro US$49, Premium US$99 और Elite US$299 हैं।",
   faq_g2_q3: "क्या मैं बाद में अपग्रेड या डाउनग्रेड कर सकता हूं?",
   faq_g2_a3:
     "हां। एनरोलमेंट बॉट खोलें, अपना नया पैकेज चुनें, भुगतान की पुष्टि होते ही आपका खाता अपडेट हो जाता है। आपका ट्रेड लॉग और इतिहास बना रहता है।",
@@ -259,13 +265,13 @@ const hi: Record<TranslationKey, string> = {
   faq_group3_title: "दाखिला व आपका खाता",
   faq_g3_q1: "मैं पेड टियर में दाखिला कैसे लूं?",
   faq_g3_a1:
-    "किसी भी पैकेज पर Enroll Now टैप करके टेलीग्राम पर हमारा एनरोलमेंट बॉट खोलें, अपना टियर चुनें, और Stripe के ज़रिए कार्ड से सुरक्षित भुगतान करें। भुगतान की पुष्टि होते ही आपका एक्सेस सक्रिय हो जाता है।",
+    "कार्ड से भुगतान करने के लिए पैकेज पेज पर आजीवन एक्सेस खरीदने का विकल्प चुनें। @EzyRegisterBot के पैकेज मेनू में आप कार्ड, Telegram Stars या USDT से भी खरीद सकते हैं। प्रमाण भेजने के बाद USDT भुगतान की समीक्षा होती है।",
   faq_g3_q2: "मैं अपने खाते तक कैसे पहुंचूं?",
   faq_g3_a2:
     "एक-टैप साइन-इन लिंक के लिए बॉट में /account टाइप करें, या साइट पर बॉट द्वारा आपके टेलीग्राम पर भेजे गए 6-अंकीय कोड से साइन इन करें: कोई पासवर्ड नहीं।",
   faq_g3_q3: "भुगतान के बाद क्या होता है?",
   faq_g3_a3:
-    "बॉट तुरंत आपका भुगतान पुष्टि करता है और आपका डैशबोर्ड अनलॉक हो जाता है: टियर-गेटेड signal फीड, आपका व्यक्तिगत ट्रेड लॉग, प्रदर्शन आंकड़े और बिलिंग इतिहास।",
+    "साइट पर भुगतान के बाद Telegram में एक्सेस पाने के लिए पुष्टि पेज के निर्देशों का पालन करें। Versus Trade से आवेदन करने पर टीम आपके विवरण और ज़रूरत पड़ने पर जमा के प्रमाण की समीक्षा करेगी।",
   faq_g3_q4: "सहायता के लिए मैं किससे संपर्क करूं?",
   faq_g3_a4:
     "हमारे सपोर्ट लीड के साथ लाइव चैट के लिए बॉट में 💬 Ask Sarah बटन (या /ask) का उपयोग करें, या सीधे t.me/ezysarah पर संपर्क करें।",
@@ -282,7 +288,7 @@ const hi: Record<TranslationKey, string> = {
   footer_enrollment_bot: "एनरोलमेंट बॉट",
   footer_support: "सहायता (सारा)",
   footer_macro_fundamentals: "Macro व फंडामेंटल",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "गोपनीयता नीति",
   footer_terms: "सेवा की शर्तें",
   footer_contact: "संपर्क करें",
@@ -295,6 +301,7 @@ const hi: Record<TranslationKey, string> = {
   tools_tv_section_sub: "एक बार का लाइसेंस, आजीवन अपडेट।",
   tools_mt5_section_title: "MT5 indicators",
   tools_mt5_section_sub: "अवधि चुनें: मासिक, 6-माह या वार्षिक।",
+  tools_mt5_trial: "MT5 के 3 दिन के ट्रायल के बारे में Sarah से पूछें",
   tools_buy: "खरीदें",
   tools_open_tv_account: "मुफ़्त TradingView खाता खोलें",
   term_1m: "1 माह",
@@ -550,11 +557,9 @@ const hi: Record<TranslationKey, string> = {
     "वही TradingView और MT5 टूल जिनसे हमारे सदस्य ट्रेड करते हैं: मैपिंग, रिस्क कंट्रोल और मल्टी-टाइमफ़्रेम बायस।",
   indicators_cta_get: "अपना indicator पाएं",
   indicators_cta_ask: "Sarah से पूछें",
-  indicators_vantage_title: "Vantage एक्टिवेशन के साथ मुफ़्त एक्सेस",
-  indicators_vantage_body:
-    "IB 26468008 के तहत खाता खोलें और आपके पैकेज में शामिल indicators बिना अतिरिक्त शुल्क अनलॉक हो जाते हैं: Beginner पर Lite, Pro पर Currency Strength, Premium पर Auto TPSL और MTF Bias, Elite पर पूरा MT5 सेट।",
-  indicators_vantage_open: "खाता खोलें",
-  indicators_vantage_free: "मुफ़्त एक्सेस पाएं",
+  indicators_broker_title: "सिग्नल पैकेज में शामिल इंडिकेटर",
+  indicators_broker_body:
+    "पैकेज की सुविधाएँ और Versus Trade की जमा शर्तें देखें। IB 151787 के तहत @EzyRegisterBot पर आवेदन करें या सीधे पैकेज खरीदें।",
   indicators_footnote:
     "कीमतें USD में हैं और भुगतान से पहले एनरोलमेंट बॉट में पुष्टि की जाती हैं। ट्रेडिंग में नुकसान का जोखिम है।",
   macro_meta_title: "Macro और crypto डेस्क: EzyMap Algo",
@@ -623,7 +628,7 @@ const hi: Record<TranslationKey, string> = {
     "Beginner, Pro, Premium और Elite एक बार की, लाइफ़टाइम खरीद हैं। एक्सेस समाप्त नहीं होता और न ही नवीनीकृत या दोबारा बिल किया जाता है।",
   terms_broker_title: "ब्रोकर संबंध",
   terms_broker_body:
-    "हम Vantage Markets के Introducing Broker सहयोगी हैं और यदि आप हमारे लिंक से खाता खोलते हैं तो हमें कमीशन मिल सकता है। आप कोई भी ब्रोकर चुनने के लिए स्वतंत्र हैं।",
+    "हमारे ब्रोकर रेफ़रल लिंक से खाता खोलने पर हमें कमीशन मिल सकता है। पैकेज आवेदनों के लिए Versus Trade हमारा भागीदार है। आप अपना ब्रोकर चुन सकते हैं।",
   terms_access_title: "एक्सेस",
   terms_access_body:
     "निजी चैनल सामग्री या लॉगिन क्रेडेंशियल साझा करने पर बिना रिफ़ंड तत्काल हटा दिया जाएगा।",
@@ -700,7 +705,7 @@ const hi: Record<TranslationKey, string> = {
     "640+ ट्रेडर्स के साथ जुड़ें और Telegram पर लाइव ट्रेडिंग सिग्नल तथा शिक्षा पाएं। TradingView इंडिकेटर्स से फॉरेक्स, क्रिप्टो और कमोडिटी के रियल-टाइम अलर्ट।",
   faq_meta_title: "सामान्य प्रश्न: EzyMap ALGO ट्रेडिंग सिग्नल",
   faq_meta_desc:
-    "EzyMap ALGO की ट्रेडिंग दिनचर्या, प्राइसिंग प्लान, 30-दिन का Vantage ट्रायल, रजिस्ट्रेशन, आपका अकाउंट और सहायता से जुड़े जवाब।",
+    "EzyMap ALGO सिग्नल पैकेज, Versus Trade पात्रता, आजीवन एक्सेस, MT5 ट्रायल और सहायता की जानकारी।",
   ezyai_meta_title: "EzyAI: Telegram पर AI ट्रेडिंग सिग्नल | EzyMap Algo",
   ezyai_meta_desc:
     "EzyAI मुफ़्त मार्केट डेटा को Telegram पर ट्रेडिंग कॉन्फ़्लुएंस में बदलता है: तकनीकी विश्लेषण, लाइव वॉच अलर्ट, फंडामेंटल और ऑटोपायलट सिग्नल, शुरुआत मुफ़्त।",

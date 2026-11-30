@@ -141,31 +141,34 @@ const ms: Record<TranslationKey, string> = {
   pricing_eyebrow: "Pakej",
   pricing_title: "Mula dengan kejelasan. Naik taraf bila anda bersedia.",
   pricing_subtitle:
-    "Semua peringkat mendaftar melalui bot kami. Mahu akses percuma? Aktifkan melalui Vantage Markets: tiada kad diperlukan.",
+    "Beli akses seumur hidup dengan sekali bayaran, atau mohon melalui @EzyRegisterBot menggunakan akaun Versus Trade di bawah IB 151787. Permohonan melalui broker memerlukan kelulusan.",
   pricing_duration_note:
     "Setiap pakej ialah satu bayaran. Tiada langganan, tiada renewal automatik. Lesen alat MT5 dan EzyAI PRO adalah mengikut tempoh (1, 6 atau 12 bulan).",
   pricing_most_popular: "Paling popular",
-  pricing_free_alt: "atau akses percuma melalui pengaktifan Vantage",
-  pricing_cta: "Daftar Sekarang",
-
-  tier_beginner_blurb: "Mula dengan signals penting",
-  tier_beginner_f1: "Sertai komuniti {memberCount} peniaga kami",
-  tier_beginner_f2: "Signals & pendidikan harian",
-  tier_beginner_f3: "Akses saluran awam",
-  tier_pro_blurb: "Signals Scalp Mastery",
-  tier_pro_f1: "Strategi Rangka Masa M5",
-  tier_pro_f2: "Amaran Masa Nyata",
-  tier_premium_blurb: "Signals Alpha Edge",
-  tier_premium_f1: "M15-M30 Intraday",
-  tier_premium_f2: "Analisis Lanjutan",
-  tier_premium_f3: "Sokongan Keutamaan",
-  tier_elite_blurb: "Suite Penuh",
-  tier_elite_f1: "Semua indicators termasuk",
-  tier_elite_f2: "Kaunseling 1-lawan-1 dengan Jack",
-  tier_elite_f3: "Strategi Tersuai",
-  tier_elite_f4: "Sokongan Premium",
-  tier_enroll_via_bot: "Daftar melalui bot kami",
-
+  pricing_free_alt: "Mohon melalui Versus Trade",
+  pricing_broker_disclosure:
+    "Kami mungkin menerima komisen jika anda membuka akaun Versus Trade melalui pautan rujukan kami.",
+  pricing_broker_steps:
+    "Dalam @EzyRegisterBot, tekan Buka akaun. Pilih Daftar akaun baharu atau Tukar IB saya jika anda sudah ada akaun Versus Trade. Selepas akaun dipautkan kepada IB 151787, buka Pakej, pilih peringkat dan hantar butiran serta bukti deposit jika diperlukan untuk semakan.",
+  pricing_broker_requirement: "Syarat Versus Trade —",
+  pricing_cta: "Beli Akses Seumur Hidup",
+  tier_beginner_blurb: "Tiada deposit broker diperlukan",
+  tier_beginner_f1: "eBook Technical Analysis & Mapping Like A Pro",
+  tier_beginner_f2: "EzyMap Lite untuk TradingView",
+  tier_includes_beginner: "Semua dalam pakej Beginner",
+  tier_pro_blurb: "Deposit broker apa-apa jumlah",
+  tier_pro_f1: "Signal peribadi EzyScalper pada M1 dan M5",
+  tier_pro_f2: "Currency Strength Meter untuk MT5",
+  tier_premium_blurb: "Deposit minimum US$100 dalam akaun Standard Plus",
+  tier_premium_f1: "EzyMap Pro untuk TradingView dengan signal M1–H4",
+  tier_premium_f2: "Auto TPSL dan MTF Bias untuk MT5",
+  tier_premium_f3: "Signal peribadi EzyIntraday pada M15 dan M30",
+  tier_elite_blurb: "Deposit minimum US$300 dalam akaun Standard Plus",
+  tier_elite_f1: "Alat MT5 termasuk Drawdown Guardian dan Bulk Close",
+  tier_elite_f2: "Ezy Elite Circle dengan sokongan 1-on-1 daripada Jack",
+  tier_elite_f3: "Signal peribadi EzySwing pada H1 dan H4",
+  tier_includes_premium: "Semua dalam pakej Premium",
+  tier_includes_pro: "Semua dalam pakej Pro",
   footer_track_record: "Rekod Prestasi",
   footer_faq: "Soalan Lazim",
 
@@ -252,16 +255,17 @@ const ms: Record<TranslationKey, string> = {
   faq_g1_q4: "Perlukah saya berpengalaman dalam dagangan?",
   faq_g1_a4:
     "Tidak. Saluran pendidikan kami mengajar semuanya langkah demi langkah. Mula di saluran percuma dan belajar sambil berjalan.",
+  faq_existing_broker_account: "Sudah ada akaun Versus Trade?",
   faq_g1_q5: "Broker mana yang perlu saya gunakan?",
   faq_g1_a5:
-    "Kami mengesyorkan Vantage Markets (rakan affiliate kami), tetapi mana-mana broker yang anda percayai akan berfungsi dengan rutin kami.",
+    "Versus Trade ialah rakan untuk akses pakej melalui broker di bawah IB 151787. Pembelian terus tidak memerlukan akaun Versus Trade.",
   faq_group2_title: "Peringkat harga",
   faq_g2_q1: "Adakah terdapat pilihan percuma?",
   faq_g2_a1:
-    "Sertai saluran Telegram percuma kami untuk contoh signals dan pendidikan. Anda juga boleh membuka mana-mana peringkat berbayar secara percuma dengan mengaktifkan akaun Vantage Markets, tiada kad diperlukan. Peringkat Beginner pada $29 sekali bayar ialah titik masuk berbayar, bayar sekali, tiada renewal automatik.",
+    "Saluran awam Telegram adalah percuma. Untuk pakej, mohon melalui @EzyRegisterBot di bawah IB Versus Trade 151787. Beginner tidak memerlukan deposit, Pro memerlukan sebarang deposit, manakala Premium dan Elite memerlukan deposit Standard Plus minimum US$100 dan US$300. Permohonan perlu diluluskan.",
   faq_g2_q2: "Apa yang termasuk dalam Pro, Premium dan Elite?",
   faq_g2_a2:
-    "Pro ($49) menambah suapan signal penuh dan indicators. Premium ($99) menambah meja macro & asas serta sokongan keutamaan. Elite ($299) menambah rutin peribadi Jack, onboarding 1-lawan-1 dan semua yang lain.",
+    "Pro menambah EzyScalper dan Currency Strength Meter MT5. Premium menambah EzyIntraday, EzyMap Pro, Auto TPSL dan MTF Bias. Elite menambah EzySwing, lebih banyak alat MT5 dan sokongan 1-on-1 daripada Jack. Harga seumur hidup ialah US$29 untuk Beginner, US$49 untuk Pro, US$99 untuk Premium dan US$299 untuk Elite.",
   faq_g2_q3: "Bolehkah saya naik taraf atau turun taraf kemudian?",
   faq_g2_a3:
     "Ya. Buka bot pendaftaran, pilih pakej baharu anda, dan akaun anda dikemas kini sebaik pembayaran disahkan. Log dagangan dan sejarah anda kekal.",
@@ -271,13 +275,13 @@ const ms: Record<TranslationKey, string> = {
   faq_group3_title: "Pendaftaran & akaun anda",
   faq_g3_q1: "Bagaimana saya mendaftar dalam peringkat berbayar?",
   faq_g3_a1:
-    "Ketik Enroll Now pada mana-mana pakej untuk membuka bot pendaftaran kami di Telegram, pilih peringkat anda, dan bayar dengan selamat melalui kad melalui Stripe. Akses anda aktif sebaik pembayaran disahkan.",
+    "Pilih Beli Akses Seumur Hidup pada halaman pakej untuk membayar dengan kad. Anda juga boleh membeli melalui menu Pakej dalam @EzyRegisterBot dengan kad, Telegram Stars atau USDT. Bayaran USDT disemak selepas anda menghantar bukti.",
   faq_g3_q2: "Bagaimana saya mengakses akaun saya?",
   faq_g3_a2:
     "Taip /account dalam bot untuk pautan log masuk satu ketukan, atau log masuk di laman dengan kod 6 digit yang dihantar bot ke Telegram anda: tiada kata laluan.",
   faq_g3_q3: "Apa yang berlaku selepas saya membayar?",
   faq_g3_a3:
-    "Bot mengesahkan pembayaran anda serta-merta dan papan pemuka anda dibuka: suapan signal mengikut peringkat, log dagangan peribadi, statistik prestasi dan sejarah bil anda.",
+    "Selepas membayar di laman web, ikut arahan pada halaman pengesahan untuk tuntut akses di Telegram. Bagi permohonan melalui Versus Trade, tunggu pasukan menyemak butiran dan bukti deposit jika diperlukan.",
   faq_g3_q4: "Siapa yang perlu saya hubungi untuk bantuan?",
   faq_g3_a4:
     "Gunakan butang 💬 Ask Sarah dalam bot (atau /ask) untuk sembang langsung dengan ketua sokongan kami, atau hubungi terus di t.me/ezysarah.",
@@ -296,7 +300,7 @@ const ms: Record<TranslationKey, string> = {
   footer_enrollment_bot: "Bot Pendaftaran",
   footer_support: "Sokongan (Sarah)",
   footer_macro_fundamentals: "Macro & Asas",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "Dasar Privasi",
   footer_terms: "Terma Perkhidmatan",
   footer_contact: "Hubungi",
@@ -311,6 +315,7 @@ const ms: Record<TranslationKey, string> = {
   tools_tv_section_sub: "Lesen sekali sahaja, kemas kini seumur hidup.",
   tools_mt5_section_title: "Indicators MT5",
   tools_mt5_section_sub: "Pilih tempoh: bulanan, 6 bulan atau tahunan.",
+  tools_mt5_trial: "Tanya Sarah tentang percubaan MT5 3 hari",
   tools_buy: "Beli",
   tools_open_tv_account: "Buka akaun TradingView percuma",
   term_1m: "1 Bulan",
@@ -570,11 +575,9 @@ const ms: Record<TranslationKey, string> = {
     "Alat TradingView dan MT5 yang sama digunakan ahli kami untuk berdagang: pemetaan, kawalan risiko dan bias pelbagai rangka masa.",
   indicators_cta_get: "Dapatkan indicator Anda",
   indicators_cta_ask: "Tanya Sarah",
-  indicators_vantage_title: "Akses percuma dengan pengaktifan Vantage",
-  indicators_vantage_body:
-    "Buka akaun di bawah IB 26468008 dan indicators yang disertakan dengan pakej anda dibuka tanpa kos tambahan: Lite untuk Beginner, Currency Strength untuk Pro, Auto TPSL dan MTF Bias untuk Premium, set MT5 penuh untuk Elite.",
-  indicators_vantage_open: "Buka Akaun",
-  indicators_vantage_free: "Dapatkan Akses Percuma",
+  indicators_broker_title: "Indikator dalam pakej signal",
+  indicators_broker_body:
+    "Bandingkan faedah pakej dan syarat deposit Versus Trade. Mohon melalui @EzyRegisterBot di bawah IB 151787, atau beli pakej terus.",
   indicators_footnote:
     "Harga dalam USD dan disahkan di dalam bot pendaftaran sebelum pembayaran. Dagangan membawa risiko kerugian.",
   macro_meta_title: "Meja macro & Kripto: EzyMap Algo",
@@ -645,7 +648,7 @@ const ms: Record<TranslationKey, string> = {
     "Beginner, Pro, Premium dan Elite ialah pembelian sekali sahaja, seumur hidup. Akses tidak tamat tempoh dan tidak diperbaharui atau dibilkan semula.",
   terms_broker_title: "Hubungan broker",
   terms_broker_body:
-    "Kami ialah ahli gabungan Introducing Broker bagi Vantage Markets dan mungkin memperoleh komisen jika anda membuka akaun melalui pautan kami. Anda bebas menggunakan mana-mana broker.",
+    "Kami mungkin menerima komisen jika anda membuka akaun melalui pautan rujukan broker kami. Versus Trade ialah rakan kami untuk permohonan pakej. Anda bebas memilih broker.",
   terms_access_title: "Akses",
   terms_access_body:
     "Berkongsi kandungan saluran peribadi atau kelayakan log masuk akan menyebabkan penyingkiran serta-merta tanpa bayaran balik.",
@@ -722,7 +725,7 @@ const ms: Record<TranslationKey, string> = {
     "Sertai 640+ peniaga menerima isyarat dagangan langsung dan pendidikan di Telegram. Amaran forex, kripto dan komoditi masa nyata dikuasakan oleh penunjuk TradingView.",
   faq_meta_title: "Soalan Lazim: Isyarat Dagangan EzyMap ALGO",
   faq_meta_desc:
-    "Jawapan tentang rutin dagangan EzyMap ALGO, peringkat harga, percubaan Vantage 30 hari, pendaftaran, akaun anda, dan sokongan.",
+    "Jawapan tentang pakej signal EzyMap ALGO, kelayakan Versus Trade, akses seumur hidup, percubaan MT5 dan sokongan.",
   ezyai_meta_title: "EzyAI: Isyarat Dagangan AI di Telegram | EzyMap Algo",
   ezyai_meta_desc:
     "EzyAI menukar data pasaran percuma menjadi keyakinan dagangan di Telegram: analisis teknikal, amaran tontonan langsung, asas dan isyarat autopilot, percuma untuk mula.",

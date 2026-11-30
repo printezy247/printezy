@@ -8,6 +8,7 @@ export const LINKS = {
   ebook: "https://t.me/m/r7Oig5BLMTk9",
   vantage:
     "https://www.vantagemarketsea.com/ms/open-live-account/?affid=MjY0NjgwMDg%3D&invitecode=oQQlQ8yM",
+  versusRegistration: "https://one.versustrade.link/links/go/78403?pid=151787",
   tradingView: "https://www.tradingview.com/pricing/?share_your_love=printezyusd",
   ezyai: "https://t.me/ezytradeai_bot",
   /** Broker partner link (VersusTrade) used by the link hub and bio pages. */

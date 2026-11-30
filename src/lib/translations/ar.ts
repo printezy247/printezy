@@ -134,29 +134,34 @@ const ar: Record<TranslationKey, string> = {
   pricing_eyebrow: "الباقات",
   pricing_title: "ابدأ بالوضوح. قم بالترقية عندما تكون مستعدًا.",
   pricing_subtitle:
-    "جميع المستويات تسجل عبر البوت الخاص بنا. تريد وصولاً مجانيًا؟ فعّله عبر Vantage Markets: دون الحاجة إلى بطاقة.",
+    "اشترِ وصولًا مدى الحياة بدفعة واحدة، أو قدّم عبر @EzyRegisterBot باستخدام حساب Versus Trade تحت المعرّف IB 151787. يتطلب مسار الوسيط الموافقة.",
   pricing_duration_note:
     "كل حزمة دفعة واحدة. لا اشتراك ولا تجديد تلقائي. تراخيص أدوات MT5 و EzyAI PRO حسب المدة (1 أو 6 أو 12 شهرًا).",
   pricing_most_popular: "الأكثر شيوعًا",
-  pricing_free_alt: "أو وصول مجاني عبر تفعيل حساب Vantage",
-  pricing_cta: "سجّل الآن",
-  tier_beginner_blurb: "ابدأ بالـ signals الأساسية",
-  tier_beginner_f1: "انضم إلى مجتمع متداولينا البالغ {memberCount}",
-  tier_beginner_f2: "Signals وتعليم يوميًا",
-  tier_beginner_f3: "وصول إلى القناة العامة",
-  tier_pro_blurb: "Signals إتقان السكالبينج",
-  tier_pro_f1: "استراتيجيات timeframe M5",
-  tier_pro_f2: "تنبيهات فورية",
-  tier_premium_blurb: "Signals ألفا إيدج",
-  tier_premium_f1: "M15-M30 إنتراداي",
-  tier_premium_f2: "تحليل متقدم",
-  tier_premium_f3: "دعم ذو أولوية",
-  tier_elite_blurb: "الباقة الكاملة",
-  tier_elite_f1: "جميع الـ indicators مشمولة",
-  tier_elite_f2: "تدريب فردي مع جاك",
-  tier_elite_f3: "استراتيجيات مخصصة",
-  tier_elite_f4: "دعم مميز",
-  tier_enroll_via_bot: "سجّل عبر البوت الخاص بنا",
+  pricing_free_alt: "قدّم عبر Versus Trade",
+  pricing_broker_disclosure:
+    "قد نحصل على عمولة إذا فتحت حساب Versus Trade عبر رابط الإحالة الخاص بنا.",
+  pricing_broker_steps:
+    "في @EzyRegisterBot اضغط على فتح حساب. اختر تسجيل حساب جديد أو تغيير الوسيط المُعرّف لحسابك الحالي لدى Versus Trade. بعد ربط حسابك بالمعرّف 151787، افتح قائمة الباقات واختر باقتك وأرسل التفاصيل المطلوبة وإثبات الإيداع عند الحاجة للمراجعة.",
+  pricing_broker_requirement: "شروط الأهلية لدى Versus Trade —",
+  pricing_cta: "اشترِ وصولًا مدى الحياة",
+  tier_beginner_blurb: "لا يلزم إيداع لدى الوسيط",
+  tier_beginner_f1: "كتابا Technical Analysis وMapping Like A Pro الإلكترونيان",
+  tier_beginner_f2: "EzyMap Lite لمنصة TradingView",
+  tier_includes_beginner: "جميع مزايا Beginner",
+  tier_pro_blurb: "إيداع بأي مبلغ لدى الوسيط",
+  tier_pro_f1: "إشارات EzyScalper الخاصة على M1 وM5",
+  tier_pro_f2: "مقياس قوة العملات لمنصة MT5",
+  tier_premium_blurb: "إيداع لا يقل عن 100 دولار أمريكي في حساب Standard Plus",
+  tier_premium_f1: "EzyMap Pro لمنصة TradingView مع إشارات M1–H4",
+  tier_premium_f2: "أداتا Auto TPSL وMTF Bias لمنصة MT5",
+  tier_premium_f3: "إشارات EzyIntraday الخاصة على M15 وM30",
+  tier_elite_blurb: "إيداع لا يقل عن 300 دولار أمريكي في حساب Standard Plus",
+  tier_elite_f1: "أدوات MT5 تشمل Drawdown Guardian وBulk Close",
+  tier_elite_f2: "Ezy Elite Circle مع دعم فردي من Jack",
+  tier_elite_f3: "إشارات EzySwing الخاصة على H1 وH4",
+  tier_includes_premium: "جميع مزايا Premium",
+  tier_includes_pro: "جميع مزايا Pro",
   footer_track_record: "السجل الحافل",
   footer_faq: "الأسئلة الشائعة",
   products_eyebrow: "المنتجات",
@@ -235,15 +240,17 @@ const ar: Record<TranslationKey, string> = {
   faq_g1_q4: "هل أحتاج إلى خبرة في التداول؟",
   faq_g1_a4:
     "لا. قناتنا التعليمية تعلّم كل شيء خطوة بخطوة. ابدأ في القناة المجانية وتعلّم أثناء التقدم.",
+  faq_existing_broker_account: "هل لديك حساب لدى Versus Trade بالفعل؟",
   faq_g1_q5: "أي وسيط يجب أن أستخدم؟",
-  faq_g1_a5: "نوصي بـ Vantage Markets (شريكنا التابع)، لكن أي وسيط تثق به سيعمل مع روتيناتنا.",
+  faq_g1_a5:
+    "Versus Trade هو شريك مسار الوصول عبر الوسيط تحت المعرّف IB 151787. الشراء المباشر لا يتطلب حساب Versus Trade.",
   faq_group2_title: "مستويات الأسعار",
   faq_g2_q1: "هل يوجد خيار مجاني؟",
   faq_g2_a1:
-    "انضم إلى قناتنا المجانية على تيليجرام للحصول على signals نموذجية وتعليم. يمكنك أيضًا فتح أي مستوى مدفوع مجانًا بتفعيل حساب Vantage Markets, دون الحاجة إلى بطاقة. مستوى Beginner بمبلغ 29 دولارًا لمرة واحدة هو نقطة entry المدفوعة, دفعة واحدة، بلا تجديد تلقائي.",
+    "قناة Telegram العامة مجانية. للتقديم على باقة استخدم @EzyRegisterBot تحت المعرّف IB 151787 لدى Versus Trade. لا يتطلب Beginner إيداعًا، ويتطلب Pro أي مبلغ، فيما يتطلب Premium وElite إيداع 100 و300 دولار أمريكي على الأقل، على الترتيب، في حساب Standard Plus. يلزم اعتماد الطلب.",
   faq_g2_q2: "ماذا يشمل Pro و Premium و Elite؟",
   faq_g2_a2:
-    "يضيف Pro ($49) موجز الـ signal الكامل والـ indicators. يضيف Premium ($99) مكتب الاقتصاد الكلي والأساسيات ودعمًا ذا أولوية. يضيف Elite ($299) روتينات جاك الشخصية، تأهيلًا فرديًا وكل شيء آخر.",
+    "يضيف Pro قناة EzyScalper ومقياس قوة العملات في MT5. ويضيف Premium قناة EzyIntraday وEzyMap Pro وأداتي Auto TPSL وMTF Bias. ويضيف Elite قناة EzySwing وأدوات MT5 إضافية ودعمًا فرديًا من Jack. الأسعار مدى الحياة بالدولار الأمريكي هي 29 لـ Beginner و49 لـ Pro و99 لـ Premium و299 لـ Elite.",
   faq_g2_q3: "هل يمكنني الترقية أو خفض المستوى لاحقًا؟",
   faq_g2_a3:
     "نعم. افتح بوت التسجيل، اختر باقتك الجديدة، ويتم تحديث حسابك فور تأكيد الدفع. سجل تداولك وتاريخك ينتقلان معك.",
@@ -253,13 +260,13 @@ const ar: Record<TranslationKey, string> = {
   faq_group3_title: "التسجيل وحسابك",
   faq_g3_q1: "كيف أسجل في مستوى مدفوع؟",
   faq_g3_a1:
-    "اضغط على Enroll Now في أي باقة لفتح بوت التسجيل الخاص بنا على تيليجرام، اختر مستواك، وادفع بأمان بالبطاقة عبر Stripe. يُفعّل وصولك فور تأكيد الدفع.",
+    "اختر شراء وصول مدى الحياة في صفحة الباقات للدفع بالبطاقة. يمكنك أيضًا الشراء عبر قائمة الباقات في @EzyRegisterBot بالبطاقة أو Telegram Stars أو USDT. تتم مراجعة دفعات USDT بعد إرسال إثبات الدفع.",
   faq_g3_q2: "كيف أصل إلى حسابي؟",
   faq_g3_a2:
     "اكتب /account في البوت للحصول على رابط تسجيل دخول بنقرة واحدة، أو سجّل الدخول على الموقع برمز مكون من 6 أرقام يرسله البوت إلى تيليجرام الخاص بك: دون كلمات مرور.",
   faq_g3_q3: "ماذا يحدث بعد الدفع؟",
   faq_g3_a3:
-    "يؤكد البوت دفعتك فورًا ويُفتح لوحة التحكم الخاصة بك: موجز الـ signal حسب المستوى، سجل تداولك الشخصي، إحصائيات الأداء وسجل الفواتير.",
+    "بعد الدفع على الموقع، اتبع تعليمات صفحة التأكيد لتفعيل الوصول في Telegram. عند التقديم عبر Versus Trade، انتظر مراجعة الفريق لتفاصيلك وإثبات الإيداع عند الحاجة.",
   faq_g3_q4: "بمن أتصل للحصول على المساعدة؟",
   faq_g3_a4:
     "استخدم زر 💬 Ask Sarah في البوت (أو /ask) للدردشة المباشرة مع رئيسة الدعم لدينا، أو تواصل معها مباشرة عبر t.me/ezysarah.",
@@ -276,7 +283,7 @@ const ar: Record<TranslationKey, string> = {
   footer_enrollment_bot: "بوت التسجيل",
   footer_support: "الدعم (سارة)",
   footer_macro_fundamentals: "الاقتصاد الكلي والأساسيات",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "سياسة الخصوصية",
   footer_terms: "شروط الخدمة",
   footer_contact: "تواصل معنا",
@@ -289,6 +296,7 @@ const ar: Record<TranslationKey, string> = {
   tools_tv_section_sub: "ترخيص لمرة واحدة، تحديثات مدى الحياة.",
   tools_mt5_section_title: "Indicators MT5",
   tools_mt5_section_sub: "اختر مدة: شهري، 6 أشهر أو سنوي.",
+  tools_mt5_trial: "اسأل سارة عن تجربة MT5 لمدة 3 أيام",
   tools_buy: "شراء",
   tools_open_tv_account: "افتح حساب TradingView مجاني",
   term_1m: "شهر واحد",
@@ -543,11 +551,9 @@ const ar: Record<TranslationKey, string> = {
     "نفس أدوات TradingView و MT5 التي يتداول بها أعضاؤنا. رسم المستويات، إدارة المخاطر والاتجاه متعدد الأطر الزمنية.",
   indicators_cta_get: "احصل على indicator ك",
   indicators_cta_ask: "اسأل سارة",
-  indicators_vantage_title: "وصول مجاني مع تفعيل حساب Vantage",
-  indicators_vantage_body:
-    "افتح حسابًا تحت IB 26468008 وستُفتح الـ indicators المضمنة في باقتك دون تكلفة إضافية. Lite مع Beginner، و Currency Strength مع Pro، و Auto TPSL و MTF Bias مع Premium، ومجموعة MT5 الكاملة مع Elite.",
-  indicators_vantage_open: "افتح حسابًا",
-  indicators_vantage_free: "احصل على وصول مجاني",
+  indicators_broker_title: "مؤشرات مشمولة في باقات الإشارات",
+  indicators_broker_body:
+    "قارن مزايا الباقات وشروط الإيداع لدى Versus Trade. قدّم عبر @EzyRegisterBot تحت المعرّف IB 151787 أو اشترِ الباقة مباشرةً.",
   indicators_footnote:
     "الأسعار بالدولار الأمريكي ويتم تأكيدها داخل بوت التسجيل قبل الدفع. التداول ينطوي على مخاطر الخسارة.",
   macro_meta_title: "مكتب الماكرو والعملات الرقمية: EzyMap Algo",
@@ -618,7 +624,7 @@ const ar: Record<TranslationKey, string> = {
     "Beginner و Pro و Premium و Elite هي عمليات شراء لمرة واحدة ومدى الحياة. لا ينتهي الوصول ولا يتجدد ولا تُحتسب رسوم متكررة.",
   terms_broker_title: "العلاقة مع الوسيط",
   terms_broker_body:
-    "نحن شريك وسيط معرِّف (Introducing Broker) لدى Vantage Markets وقد نحصل على عمولة إذا فتحت حسابًا عبر رابطنا. لك مطلق الحرية في استخدام أي وسيط.",
+    "قد نتلقى عمولة إذا فتحت حسابًا عبر أحد روابط الإحالة إلى الوسطاء. Versus Trade هو شريكنا لطلبات الباقات. يمكنك اختيار وسيطك بحرية.",
   terms_access_title: "الوصول",
   terms_access_body:
     "مشاركة محتوى القنوات الخاصة أو بيانات الدخول تؤدي إلى الإزالة الفورية دون استرداد.",
@@ -693,7 +699,7 @@ const ar: Record<TranslationKey, string> = {
     "انضم إلى أكثر من 640 متداولًا يتلقون إشارات تداول مباشرة وتعليمًا على تيليجرام. تنبيهات فورية للفوركس والعملات الرقمية والسلع مدعومة بمؤشرات TradingView.",
   faq_meta_title: "الأسئلة الشائعة: إشارات تداول EzyMap ALGO",
   faq_meta_desc:
-    "إجابات عن روتين التداول في EzyMap ALGO، وفئات الأسعار، وتجربة Vantage لمدة 30 يومًا، والتسجيل، وحسابك، والدعم.",
+    "إجابات عن باقات إشارات EzyMap ALGO وشروط Versus Trade والوصول مدى الحياة وتجارب MT5 والدعم.",
   ezyai_meta_title: "EzyAI: إشارات تداول بالذكاء الاصطناعي على تيليجرام | EzyMap Algo",
   ezyai_meta_desc:
     "يحوّل EzyAI بيانات السوق المجانية إلى توافق تداولي على تيليجرام. تحليل فني، وتنبيهات مراقبة مباشرة، وأساسيات، وإشارات طيار آلي، وبداية مجانية.",

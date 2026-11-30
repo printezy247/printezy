@@ -1,6 +1,9 @@
 // Keyword-reply engine for Sarah: detects the language, matches the member's
 // text against the reply book, picks one variation at random and renders the
 // entry's buttons as a Telegram inline keyboard.
+import { LINKS } from "@/lib/links";
+import { SITE_URL } from "./tiers";
+import { translations, type TranslationKey } from "@/lib/translations";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendMessage, telegramCall, type InlineButton } from "./telegram.server";
 import { ENTRIES, ENTRY_BY_ID, type Btn, type Entry, type Lang } from "./replies";
@@ -137,7 +140,33 @@ function stripHtml(html: string): string {
     .trim();
 }
 
+const WEB_FUNNEL_ANSWERS: Readonly<Partial<Record<string, TranslationKey>>> = {
+  broker: "pricing_broker_steps",
+  faq_free: "faq_g2_a1",
+  faq_difference: "pricing_subtitle",
+  faq_deposit: "faq_g2_a1",
+  faq_existing_account: "pricing_broker_steps",
+  faq_unlock_time: "faq_g3_a3",
+  faq_how_to_pay: "faq_g3_a1",
+};
+
+function webFunnelAnswer(key: TranslationKey, lang: AnyLang): WebAnswer {
+  const copy = translations[lang];
+  return {
+    text: copy[key],
+    links: [
+      { label: copy.hero_cta_packages, url: `${SITE_URL}/pricing` },
+      { label: copy.footer_enrollment_bot, url: LINKS.bot },
+    ],
+    quick: [{ label: NAV_LABELS[lang].faq, entryId: "faq" }],
+  };
+}
+
 function toWeb(entry: Entry, lang: AnyLang): WebAnswer {
+  const copy = translations[lang];
+  const funnelAnswer = WEB_FUNNEL_ANSWERS[entry.id];
+  if (funnelAnswer) return webFunnelAnswer(funnelAnswer, lang);
+
   const { replies, buttons } = localize(entry, lang);
   const text = stripHtml(pick(replies));
   const links: WebAnswer["links"] = [];
@@ -145,7 +174,12 @@ function toWeb(entry: Entry, lang: AnyLang): WebAnswer {
   for (const row of buttons) {
     for (const b of row) {
       if ("url" in b) links.push({ label: b.text, url: b.url });
-      else if ("keyword" in b) quick.push({ label: b.text, entryId: b.keyword });
+      else if ("keyword" in b && b.keyword !== "faq_android") {
+        quick.push({
+          label: b.keyword === "faq_existing_account" ? copy.faq_existing_broker_account : b.text,
+          entryId: b.keyword,
+        });
+      }
     }
   }
   if (!quick.length) {
@@ -161,6 +195,9 @@ function toWeb(entry: Entry, lang: AnyLang): WebAnswer {
 /** Answer a website message from the reply book, or null when nothing matches. */
 export function answerFor(text: string, preferred: AnyLang | null): WebAnswer | null {
   const found = matchEntry(text);
+  if (/\bversus trade\b/i.test(text) && (!found || found.entry.id === "broker")) {
+    return webFunnelAnswer("pricing_broker_steps", preferred ?? found?.lang ?? "en");
+  }
   if (!found) return null;
   return toWeb(found.entry, preferred ?? found.lang);
 }

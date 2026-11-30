@@ -563,11 +563,11 @@ export function Footer({ theme = "dark" }: { theme?: "light" | "dark" } = {}) {
               </li>
               <li>
                 <a
-                  href={LINKS.vantage}
-                  onClick={() => goTrack("footer_vantage")}
+                  href={LINKS.versusRegistration}
+                  onClick={() => goTrack("footer_versus_trade")}
                   className="hover:text-foreground"
                 >
-                  {t("footer_vantage_markets")}
+                  {t("footer_versus_trade")}
                 </a>
               </li>
             </ul>
