@@ -41,7 +41,7 @@ export function LinkHub({ initialMembers }: { initialMembers: number }) {
       <main id="main-content" className="hub-layout">
         <header className="hub-profile">
           <div className="hub-mascot-stage">
-            <GoldenMascot label="EzyMap golden mascot" framing="hub" />
+            <GoldenMascot label="EzyMap golden mascot" framing="hero" />
           </div>
           <div className="hub-profile__copy">
             <p className="hub-handle">@ezymap</p>

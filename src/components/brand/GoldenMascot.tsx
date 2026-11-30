@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { MotionControl } from "./MotionControl";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
@@ -16,7 +17,8 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
  */
 
 const GLB_URL = "/assets/3d/mascot.glb";
-const POSTER = "/assets/3d/mascot-poster-light.webp";
+const HERO_POSTER = "/assets/3d/mascot-hero-poster.webp";
+const LIGHT_POSTER = "/assets/3d/mascot-poster-light.webp";
 
 const TAU = Math.PI * 2;
 const GAZE_LOOP = 8;
@@ -95,9 +97,12 @@ export function GoldenMascot({
   label?: string;
   framing?: "hero" | "mark" | "hub";
 }) {
+  const poster = framing === "hero" ? HERO_POSTER : LIGHT_POSTER;
   const reducedMotion = usePrefersReducedMotion();
   const [webglFailed, setWebglFailed] = useState(false);
   const [webglReady, setWebglReady] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const playback = useRef(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fixedTimeRef = useRef<number | null>(null);
@@ -126,7 +131,12 @@ export function GoldenMascot({
   }, []);
 
   useEffect(() => {
-    if (webglFailed || reducedMotion) return;
+    if (
+      webglFailed ||
+      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     const root = containerRef.current;
     const canvas = canvasRef.current;
     if (!root || !canvas) return;
@@ -135,7 +145,7 @@ export function GoldenMascot({
     const smoothPointer = { x: 0, y: 0 };
     let smoothScroll = 0;
     let raf = 0;
-    let time = 0;
+    let time = CLEAN_POSE_TIME;
     let disposed = false;
     const motionOn = fixedTimeRef.current === null;
 
@@ -143,6 +153,7 @@ export function GoldenMascot({
     let scene: THREE.Scene;
     let camera: THREE.PerspectiveCamera;
     let redraw: (() => void) | undefined;
+    let frame: (() => void) | undefined;
     const onContextLost = () => setWebglFailed(true);
     canvas.addEventListener("webglcontextlost", onContextLost);
 
@@ -164,10 +175,14 @@ export function GoldenMascot({
       const w = root.clientWidth || 1;
       const h = root.clientHeight || 1;
       camera.aspect = w / h;
+      frame?.();
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
       redraw?.();
     };
+    const resizeObserver =
+      typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(onResize);
+    resizeObserver?.observe(root);
     window.addEventListener("resize", onResize);
 
     try {
@@ -177,11 +192,12 @@ export function GoldenMascot({
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
 
-      scene.add(new THREE.HemisphereLight(0xfff1d3, 0xb8c3bb, 1.1));
-      const key = new THREE.DirectionalLight(0xffffff, 1.6);
+      const hero = framing === "hero";
+      scene.add(new THREE.HemisphereLight(0xfff1d3, hero ? 0x0b160e : 0xb8c3bb, hero ? 2 : 1.1));
+      const key = new THREE.DirectionalLight(0xfff4ce, hero ? 3 : 1.6);
       key.position.set(2, 3, 4);
       scene.add(key);
-      const fill = new THREE.DirectionalLight(0x9fb4d6, 0.5);
+      const fill = new THREE.DirectionalLight(hero ? 0x8ade65 : 0x9fb4d6, hero ? 1.2 : 0.5);
       fill.position.set(-3, 1, -2);
       scene.add(fill);
 
@@ -190,7 +206,7 @@ export function GoldenMascot({
       renderer.setSize(w, h, false);
       renderer.setClearColor(0xffffff, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMapping = hero ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
 
       new GLTFLoader().load(
         GLB_URL,
@@ -200,16 +216,6 @@ export function GoldenMascot({
             return;
           }
           const mascot = gltf.scene;
-          // Keep the original model and animation geometry, but replace dark surfaces.
-          mascot.traverse((node) => {
-            if (!(node instanceof THREE.Mesh)) return;
-            for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
-              if (!(material instanceof THREE.MeshStandardMaterial)) continue;
-              if (material.name === "graphite") material.color.setHex(0xd6ded7);
-              if (material.name === "lens_black") material.color.setHex(0xe5eee7);
-            }
-          });
-
           const box = new THREE.Box3().setFromObject(mascot);
           const size = box.getSize(new THREE.Vector3());
           const center = box.getCenter(new THREE.Vector3());
@@ -217,26 +223,25 @@ export function GoldenMascot({
 
           // Keep animator coordinates in the original model space, including road wrapping.
           const modelRoot = new THREE.Group();
-          modelRoot.position.copy(center).negate();
+          if (!hero) modelRoot.position.copy(center).negate();
           modelRoot.add(mascot);
 
-          if (framing === "mark") {
-            // Tight, centered framing for a header tile.
-            camera.position.set(0, radius * 0.52, radius * 3.6);
-            camera.lookAt(0, 0, 0);
-          } else if (framing === "hub") {
-            // Leave room for the polar grid and the road in the foreground.
-            const distance = (radius * 4.2) / Math.min(camera.aspect, 1);
-            camera.position.set(distance * 0.18, distance * 0.36, distance);
-            camera.lookAt(0, radius * 0.05, 0);
-          } else {
-            const isWide = (root.clientWidth || 0) >= 900;
-            const isNarrow = (root.clientWidth || 0) < 900;
-            const xOffset = isWide ? radius * 0.6 : 0;
-            const zoomOut = isNarrow ? 1.9 : 1;
-            camera.position.set(xOffset, radius * (isNarrow ? 0.62 : 0.35), radius * 2.6 * zoomOut);
-            camera.lookAt(xOffset, isNarrow ? radius * 0.18 : 0, 0);
-          }
+          frame = () => {
+            if (hero) {
+              // Frame the character from the preview, with its road extending in the foreground.
+              const distance = 2.65 * Math.max(1, 0.78 / camera.aspect);
+              camera.position.set(0.24, 0.24, distance);
+              camera.lookAt(0, -0.04, 0);
+            } else if (framing === "mark") {
+              camera.position.set(0, radius * 0.52, radius * 3.6);
+              camera.lookAt(0, 0, 0);
+            } else {
+              const distance = (radius * 4.2) / Math.min(camera.aspect, 1);
+              camera.position.set(distance * 0.18, distance * 0.36, distance);
+              camera.lookAt(0, radius * 0.05, 0);
+            }
+          };
+          frame();
           camera.near = radius / 100;
           camera.far = radius * 100;
           camera.updateProjectionMatrix();
@@ -255,7 +260,7 @@ export function GoldenMascot({
             const dt = Math.min((now - prev) / 1000, 0.1);
             prev = now;
             const visible = root.style.getPropertyValue("--mascot-inview") === "1";
-            if (!visible || document.hidden) return;
+            if (!visible || document.hidden || !playback.current) return;
             time += dt;
             animator(time, dt);
             renderer.render(scene, camera);
@@ -329,6 +334,35 @@ export function GoldenMascot({
       head.add(eyeGroup);
       named("head").forEach((m) => head.attach(m));
       named("eye_").forEach((m) => eyeGroup.attach(m));
+
+      if (framing === "hero") {
+        // Motion from preview-mascot.html, applied to the grouped head and visor.
+        const torso = named("torso")[0];
+        const road = [...named("road_dash_"), ...named("road_traveler")].map((mesh) => ({
+          mesh,
+          baseZ: mesh.position.z,
+        }));
+        const baseY = object.position.y;
+
+        return (t: number, dt: number) => {
+          const ease = 1 - Math.exp(-dt * 3);
+          smoothPointer.x += (pointer.x - smoothPointer.x) * ease;
+          smoothPointer.y += (pointer.y - smoothPointer.y) * ease;
+          object.rotation.y = 0.22 * Math.sin(t * 0.7);
+          object.rotation.x = 0.035 * Math.sin(t * 0.55);
+          object.position.y = baseY + Math.sin(t * 1.15) * 0.035;
+          head.rotation.y = 0.24 * Math.sin(t * 0.75) + 0.07 * smoothPointer.x;
+          head.rotation.x = 0.08 + 0.06 * Math.sin(t * 0.9) + 0.07 * smoothPointer.y;
+          const blink = Math.max(0, Math.sin(t * 1.46)) ** 2;
+          eyeGroup.scale.y = 1 - 0.8 * blink;
+          pivot.rotation.y = 0.24 * Math.sin(t * 1.4);
+          pivot.position.y = 0.08 + 0.025 * wave(t, TAU / 1.4);
+          torso?.scale.setScalar(1 + 0.012 * wave(t, TAU / 1.6));
+          road.forEach(({ mesh, baseZ }, index) => {
+            mesh.position.z = baseZ + ((t * (index % 2 ? 0.12 : 0.08)) % 0.22);
+          });
+        };
+      }
 
       const makeSprite = (text: string, highlight: boolean) => {
         const scale = 2;
@@ -524,6 +558,7 @@ export function GoldenMascot({
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointercancel", onLeave);
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       setWebglReady(false);
@@ -535,35 +570,53 @@ export function GoldenMascot({
   }, [webglFailed, reducedMotion, framing]);
 
   return (
-    <div className={`golden-mascot ${className}`} ref={containerRef} role="img" aria-label={label}>
-      {webglFailed || reducedMotion ? (
-        <img
-          src={POSTER}
-          alt=""
-          decoding="async"
-          loading="eager"
-          className="golden-mascot__poster"
-        />
-      ) : (
-        <>
-          <canvas
-            ref={canvasRef}
-            className={`golden-mascot__canvas ${webglReady ? "golden-mascot__canvas--ready" : ""}`}
-            aria-hidden="true"
+    <>
+      <div
+        className={`golden-mascot ${className}`}
+        ref={containerRef}
+        role="img"
+        aria-label={label}
+      >
+        {webglFailed || reducedMotion ? (
+          <img
+            src={poster}
+            alt=""
+            decoding="async"
+            loading="eager"
+            className="golden-mascot__poster"
           />
-          {!webglReady && (
-            <div className="golden-mascot__poster-placeholder" aria-hidden="true">
-              <img
-                src={POSTER}
-                alt=""
-                decoding="async"
-                loading="eager"
-                className="golden-mascot__poster"
-              />
-            </div>
-          )}
-        </>
+        ) : (
+          <>
+            <canvas
+              ref={canvasRef}
+              className={`golden-mascot__canvas ${webglReady ? "golden-mascot__canvas--ready" : ""}`}
+              aria-hidden="true"
+            />
+            {!webglReady && (
+              <div className="golden-mascot__poster-placeholder" aria-hidden="true">
+                <img
+                  src={poster}
+                  alt=""
+                  decoding="async"
+                  loading="eager"
+                  className="golden-mascot__poster"
+                />
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      {framing === "hero" && webglReady && !reducedMotion && fixedTimeRef.current === null && (
+        <div className="hub-mascot-motion">
+          <MotionControl
+            playing={playing}
+            onToggle={() => {
+              playback.current = !playback.current;
+              setPlaying(playback.current);
+            }}
+          />
+        </div>
       )}
-    </div>
+    </>
   );
 }

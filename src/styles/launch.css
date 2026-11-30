@@ -1386,8 +1386,14 @@
   width: 100%;
   max-width: none;
   aspect-ratio: 1;
-  border-radius: 0;
-  background: radial-gradient(ellipse at 50% 52%, var(--surface-quiet), transparent 72%);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 50% 48%, #ead78138, #eaf2ea65 48%, transparent 75%);
+}
+.hub-mascot-motion {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  inset-block-end: 0.75rem;
 }
 .hub-profile__copy {
   position: relative;
