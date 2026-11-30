@@ -44,7 +44,7 @@ def read_model(path):
     return np.array(vertices)[faces], np.array(colors), np.array(objects)
 
 
-def render(model, size, scale, angle, pitch, center, fan=0):
+def render(model, size, scale, angle, pitch, center, fan=0, transparent=False):
     triangles, colors, objects = model
     triangles = triangles.copy()
     for layer in range(2):
@@ -60,7 +60,8 @@ def render(model, size, scale, angle, pitch, center, fan=0):
 
     w, h = size
     # Draw at 2× resolution so the poster and video have clean silhouette edges.
-    scene = Image.new("RGB", (2 * w, 2 * h), "#f5f7f5")
+    scene = Image.new("RGBA" if transparent else "RGB", (2 * w, 2 * h),
+                      (0, 0, 0, 0) if transparent else "#f5f7f5")
     shadow = Image.new("L", scene.size)
     sx, sy = w, h * 1.59
     ImageDraw.Draw(shadow).ellipse((sx - scale, sy - scale * .18, sx + scale, sy + scale * .18), fill=48)
@@ -101,6 +102,10 @@ def main(source):
     def stack_frame(phase):
         return render(stack, stack_size, 540, 26 + 13 * math.sin(phase), 34,
                       (0, 0.11), fan=0.22 * (1 - math.cos(phase)) / 2)
+
+    render(mascot, (640, 640), 380, -5, -11, (0, -0.10), transparent=True).save(
+        PUBLIC / "assets/3d/mascot-hero-poster.webp", quality=91
+    )
 
     # The live WebGL scene owns mascot-poster-light.webp; do not overwrite it
     # with this legacy turntable's static render.
