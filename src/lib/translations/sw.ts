@@ -135,29 +135,34 @@ const sw: Record<TranslationKey, string> = {
   pricing_eyebrow: "Vifurushi",
   pricing_title: "Anza kwa uwazi. Boresha ukiwa tayari.",
   pricing_subtitle:
-    "Viwango vyote hujiandikisha kupitia bot yetu. Unataka ufikiaji wa bure? Amilisha kupitia Vantage Markets: hakuna kadi inayohitajika.",
+    "Nunua ufikiaji wa maisha kwa malipo ya mara moja, au tuma ombi kupitia @EzyRegisterBot ukitumia akaunti ya Versus Trade chini ya IB 151787. Maombi ya njia ya broka yanahitaji kuidhinishwa.",
   pricing_duration_note:
     "Kila kifurushi ni malipo ya mara moja. Hakuna usajili, hakuna kujipya kiotomatiki. Leseni za zana za MT5 na EzyAI PRO ni kwa muda (miezi 1, 6 au 12).",
   pricing_most_popular: "Maarufu zaidi",
-  pricing_free_alt: "au ufikiaji wa bure kwa kuamilisha akaunti ya Vantage",
-  pricing_cta: "Jiandikishe Sasa",
-  tier_beginner_blurb: "Anza na signals muhimu",
-  tier_beginner_f1: "Jiunge na jumuiya yetu ya wafanyabiashara {memberCount}",
-  tier_beginner_f2: "Signals na elimu ya kila siku",
-  tier_beginner_f3: "Ufikiaji wa kituo cha umma",
-  tier_pro_blurb: "Signals za Umahiri wa Scalp",
-  tier_pro_f1: "Mikakati ya Muda wa M5",
-  tier_pro_f2: "Arifa za Papo Hapo",
-  tier_premium_blurb: "Signals za Alpha Edge",
-  tier_premium_f1: "M15-M30 Intraday",
-  tier_premium_f2: "Uchambuzi wa Kina",
-  tier_premium_f3: "Msaada wa Kipaumbele",
-  tier_elite_blurb: "Kifurushi Kamili",
-  tier_elite_f1: "Indicators vyote vimejumuishwa",
-  tier_elite_f2: "Ufundishaji wa mtu-mmoja na Jack",
-  tier_elite_f3: "Mikakati Maalum",
-  tier_elite_f4: "Msaada wa Premium",
-  tier_enroll_via_bot: "Jiandikishe kupitia bot yetu",
+  pricing_free_alt: "Tuma ombi kupitia Versus Trade",
+  pricing_broker_disclosure:
+    "Tunaweza kupata kamisheni ukifungua akaunti ya Versus Trade kupitia kiungo chetu cha rufaa.",
+  pricing_broker_steps:
+    "Katika @EzyRegisterBot, chagua kufungua akaunti. Sajili akaunti mpya au badilisha IB ya akaunti yako iliyopo ya Versus Trade. Akaunti ikishaunganishwa na IB 151787, fungua menyu ya vifurushi, chagua kifurushi na uwasilishe taarifa zilizoombwa pamoja na uthibitisho wa amana inapohitajika.",
+  pricing_broker_requirement: "Masharti ya Versus Trade —",
+  pricing_cta: "Nunua ufikiaji wa maisha",
+  tier_beginner_blurb: "Hakuna amana inayohitajika",
+  tier_beginner_f1: "Vitabu pepe vya Technical Analysis na Mapping Like A Pro",
+  tier_beginner_f2: "EzyMap Lite ya TradingView",
+  tier_includes_beginner: "Kila kitu kilicho kwenye Beginner",
+  tier_pro_blurb: "Amana ya kiasi chochote",
+  tier_pro_f1: "Ishara binafsi za EzyScalper kwenye M1 na M5",
+  tier_pro_f2: "Kipimo cha nguvu ya sarafu cha MT5",
+  tier_premium_blurb: "Amana ya angalau US$100 katika akaunti ya Standard Plus",
+  tier_premium_f1: "EzyMap Pro ya TradingView yenye ishara za M1–H4",
+  tier_premium_f2: "Auto TPSL na MTF Bias za MT5",
+  tier_premium_f3: "Ishara binafsi za EzyIntraday kwenye M15 na M30",
+  tier_elite_blurb: "Amana ya angalau US$300 katika akaunti ya Standard Plus",
+  tier_elite_f1: "Zana za MT5 ikijumuisha Drawdown Guardian na Bulk Close",
+  tier_elite_f2: "Ezy Elite Circle yenye usaidizi wa ana kwa ana kutoka kwa Jack",
+  tier_elite_f3: "Ishara binafsi za EzySwing kwenye H1 na H4",
+  tier_includes_premium: "Kila kitu kilicho kwenye Premium",
+  tier_includes_pro: "Kila kitu kilicho kwenye Pro",
   footer_track_record: "Rekodi ya Utendaji",
   footer_faq: "Maswali Yanayoulizwa Mara kwa Mara",
   products_eyebrow: "Bidhaa",
@@ -240,16 +245,17 @@ const sw: Record<TranslationKey, string> = {
   faq_g1_q4: "Je, ninahitaji uzoefu wa biashara?",
   faq_g1_a4:
     "Hapana. Kituo chetu cha elimu kinafundisha kila kitu hatua kwa hatua. Anza kwenye kituo cha bure na ujifunze unavyoendelea.",
+  faq_existing_broker_account: "Je, tayari una akaunti ya Versus Trade?",
   faq_g1_q5: "Nitumie broker gani?",
   faq_g1_a5:
-    "Tunapendekeza Vantage Markets (mshirika wetu wa uhusiano), lakini broker yeyote unayemwamini atafanya kazi na taratibu zetu.",
+    "Versus Trade ni mshirika wa kupata kifurushi kupitia broka chini ya IB 151787. Ununuzi wa moja kwa moja hauhitaji akaunti ya Versus Trade.",
   faq_group2_title: "Viwango vya bei",
   faq_g2_q1: "Je, kuna chaguo la bure?",
   faq_g2_a1:
-    "Jiunge na kituo chetu cha bure cha Telegram kwa signals za mfano na elimu. Unaweza pia kufungua kiwango chochote cha malipo bila malipo kwa kuamilisha akaunti ya Vantage Markets, hakuna kadi inayohitajika. Kiwango cha Beginner kwa $29 ya mara moja ndicho kianzio cha malipo, malipo ya mara moja, hakuna kujipya kiotomatiki.",
+    "Chaneli ya umma ya Telegram ni bure. Omba kifurushi kupitia @EzyRegisterBot chini ya IB 151787 ya Versus Trade. Beginner haihitaji amana, Pro inahitaji amana yoyote, na Premium na Elite zinahitaji angalau US$100 na US$300 mtawalia kwenye akaunti ya Standard Plus. Maombi yanahitaji idhini.",
   faq_g2_q2: "Ni nini kimejumuishwa katika Pro, Premium na Elite?",
   faq_g2_a2:
-    "Pro ($49) inaongeza mfuatano kamili wa signal na indicators. Premium ($99) inaongeza dawati la uchumi mkuu na misingi pamoja na msaada wa kipaumbele. Elite ($299) inaongeza taratibu binafsi za Jack, uongozaji wa mtu-mmoja na kila kitu kingine.",
+    "Pro inaongeza EzyScalper na Kipimo cha nguvu ya sarafu cha MT5. Premium inaongeza EzyIntraday, EzyMap Pro, Auto TPSL na MTF Bias. Elite inaongeza EzySwing, zana zaidi za MT5 na usaidizi wa ana kwa ana kutoka kwa Jack. Bei za maisha ni US$29 kwa Beginner, US$49 kwa Pro, US$99 kwa Premium na US$299 kwa Elite.",
   faq_g2_q3: "Je, ninaweza kuboresha au kupunguza baadaye?",
   faq_g2_a3:
     "Ndiyo. Fungua bot ya usajili, chagua kifurushi chako kipya, na akaunti yako inasasishwa mara malipo yanapothibitishwa. Kumbukumbu yako ya biashara na historia huendelea.",
@@ -259,13 +265,13 @@ const sw: Record<TranslationKey, string> = {
   faq_group3_title: "Usajili na akaunti yako",
   faq_g3_q1: "Ninajiandikishaje katika kiwango cha malipo?",
   faq_g3_a1:
-    "Gusa Enroll Now kwenye kifurushi chochote ili kufungua bot yetu ya usajili kwenye Telegram, chagua kiwango chako, na ulipe kwa usalama kwa kadi kupitia Stripe. Ufikiaji wako unaamilishwa mara malipo yanapothibitishwa.",
+    "Chagua kununua ufikiaji wa kudumu kwenye ukurasa wa vifurushi ili ulipe kwa kadi. Unaweza pia kununua kupitia menyu ya vifurushi katika @EzyRegisterBot kwa kadi, Telegram Stars au USDT. Malipo ya USDT hukaguliwa baada ya kuwasilisha uthibitisho.",
   faq_g3_q2: "Ninawezaje kufikia akaunti yangu?",
   faq_g3_a2:
     "Andika /account kwenye bot kwa kiungo cha kuingia kwa mguso mmoja, au ingia kwenye tovuti kwa kutumia msimbo wa tarakimu 6 ambao bot inatuma kwa Telegram yako: hakuna manenosiri.",
   faq_g3_q3: "Nini kinatokea baada ya kulipa?",
   faq_g3_a3:
-    "Bot inathibitisha malipo yako papo hapo na dashibodi yako inafunguka: mfuatano wa signal kulingana na kiwango, kumbukumbu yako binafsi ya biashara, takwimu za utendaji na historia ya malipo.",
+    "Ukishalipa kwenye tovuti, fuata maelekezo kwenye ukurasa wa uthibitisho ili upate ufikiaji katika Telegram. Kwa ombi kupitia Versus Trade, subiri timu ikague taarifa zako na uthibitisho wa amana unapohitajika.",
   faq_g3_q4: "Ninawasiliana na nani kwa msaada?",
   faq_g3_a4:
     "Tumia kitufe cha 💬 Ask Sarah kwenye bot (au /ask) kwa mazungumzo ya moja kwa moja na kiongozi wetu wa msaada, au mfikie moja kwa moja kupitia t.me/ezysarah.",
@@ -282,7 +288,7 @@ const sw: Record<TranslationKey, string> = {
   footer_enrollment_bot: "Bot ya Usajili",
   footer_support: "Msaada (Sarah)",
   footer_macro_fundamentals: "Uchumi Mkuu na Misingi",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "Sera ya Faragha",
   footer_terms: "Vigezo vya Huduma",
   footer_contact: "Wasiliana",
@@ -296,6 +302,7 @@ const sw: Record<TranslationKey, string> = {
   tools_tv_section_sub: "Leseni ya mara moja, sasisho la maisha yote.",
   tools_mt5_section_title: "Indicators vya MT5",
   tools_mt5_section_sub: "Chagua muda: kila mwezi, miezi 6 au kila mwaka.",
+  tools_mt5_trial: "Muulize Sarah kuhusu jaribio la MT5 la siku 3",
   tools_buy: "Nunua",
   tools_open_tv_account: "Fungua akaunti ya bure ya TradingView",
   term_1m: "Mwezi 1",
@@ -552,11 +559,9 @@ const sw: Record<TranslationKey, string> = {
     "Zana zile zile za TradingView na MT5 ambazo wanachama wetu hutumia kufanya biashara: kuchora ramani, kudhibiti hatari na mwelekeo wa muda mbalimbali.",
   indicators_cta_get: "Pata indicator Chako",
   indicators_cta_ask: "Muulize Sarah",
-  indicators_vantage_title: "Ufikiaji wa bure kwa kuwezesha akaunti ya Vantage",
-  indicators_vantage_body:
-    "Fungua akaunti chini ya IB 26468008 na indicators vilivyo kwenye kifurushi chako hufunguliwa bila gharama ya ziada: Lite kwa Beginner, Currency Strength kwa Pro, Auto TPSL na MTF Bias kwa Premium, seti kamili ya MT5 kwa Elite.",
-  indicators_vantage_open: "Fungua Akaunti",
-  indicators_vantage_free: "Pata Ufikiaji wa Bure",
+  indicators_broker_title: "Viashiria vilivyojumuishwa katika vifurushi vya ishara",
+  indicators_broker_body:
+    "Linganisha manufaa ya vifurushi na masharti ya amana ya Versus Trade. Omba kupitia @EzyRegisterBot chini ya IB 151787 au nunua kifurushi moja kwa moja.",
   indicators_footnote:
     "Bei ziko katika USD na huthibitishwa ndani ya boti ya usajili kabla ya malipo. Biashara ina hatari ya hasara.",
   macro_meta_title: "Dawati la Uchumi Mkuu na Sarafu za Kidijitali: EzyMap Algo",
@@ -627,7 +632,7 @@ const sw: Record<TranslationKey, string> = {
     "Beginner, Pro, Premium na Elite ni manunuzi ya mara moja, ya maisha. Ufikiaji haumaliziki muda na haujisasishi au kutozwa tena.",
   terms_broker_title: "Uhusiano na broka",
   terms_broker_body:
-    "Sisi ni mshirika wa Introducing Broker wa Vantage Markets na tunaweza kupata kamisheni ukifungua akaunti kupitia kiungo chetu. Uko huru kutumia broka yeyote.",
+    "Tunaweza kupata kamisheni ukifungua akaunti kupitia kiungo chetu cha rufaa cha dalali. Versus Trade ni mshirika wetu kwa maombi ya vifurushi. Una uhuru wa kuchagua dalali wako.",
   terms_access_title: "Ufikiaji",
   terms_access_body:
     "Kushiriki maudhui ya kituo cha faragha au vitambulisho vya kuingia husababisha kuondolewa mara moja bila kurejeshewa pesa.",
@@ -705,7 +710,7 @@ const sw: Record<TranslationKey, string> = {
     "Jiunge na wafanyabiashara 640+ wanaopokea ishara za biashara za moja kwa moja na mafunzo kwenye Telegram. Tahadhari za wakati halisi za forex, crypto na bidhaa zinazoendeshwa na viashiria vya TradingView.",
   faq_meta_title: "Maswali Yanayoulizwa Mara kwa Mara: Ishara za EzyMap ALGO",
   faq_meta_desc:
-    "Majibu kuhusu taratibu za biashara za EzyMap ALGO, viwango vya bei, jaribio la siku 30 la Vantage, usajili, akaunti yako, na msaada.",
+    "Majibu kuhusu vifurushi vya ishara vya EzyMap ALGO, masharti ya Versus Trade, ufikiaji wa maisha, majaribio ya MT5 na usaidizi.",
   ezyai_meta_title: "EzyAI: Ishara za Biashara za AI kwenye Telegram | EzyMap Algo",
   ezyai_meta_desc:
     "EzyAI hubadilisha data ya soko ya bure kuwa muunganiko wa biashara kwenye Telegram: uchambuzi wa kiufundi, tahadhari za ufuatiliaji wa moja kwa moja, misingi na ishara za autopilot, bure kuanza.",

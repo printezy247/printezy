@@ -249,6 +249,13 @@ export function Tools() {
             <p className="text-sm text-body">{t("tools_mt5_section_sub")}</p>
           </div>
         </div>
+        <a
+          href={LINKS.support}
+          onClick={() => goTrack("tools_mt5_trial")}
+          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          {t("tools_mt5_trial")} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+        </a>
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {MT5_PRODUCTS.map((p) => (
             <Mt5Card key={p.id} product={p} />

@@ -132,31 +132,33 @@ const zh: Record<TranslationKey, string> = {
   pricing_eyebrow: "套餐",
   pricing_title: "从清晰开始,准备好后再升级。",
   pricing_subtitle:
-    "所有套餐均通过我们的机器人注册。想要免费访问?通过 Vantage Markets 激活: 无需信用卡。",
+    "一次付款即可购买终身使用权，也可使用 IB 151787 名下的 Versus Trade 账户通过 @EzyRegisterBot 申请。经纪商途径需审核。",
   pricing_duration_note:
     "每个套餐均为一次性付款。没有订阅，不会自动续费。MT5 工具与 EzyAI PRO 按期限（1、6 或 12 个月）授权。",
   pricing_most_popular: "最受欢迎",
-  pricing_free_alt: "或通过 Vantage 激活免费访问",
-  pricing_cta: "立即注册",
-
-  tier_beginner_blurb: "从基础 signals 开始",
-  tier_beginner_f1: "加入我们 {memberCount} 名交易者的社区",
-  tier_beginner_f2: "每日 signals 与教学",
-  tier_beginner_f3: "公开频道访问权限",
-  tier_pro_blurb: "Scalp 精通 signals",
-  tier_pro_f1: "M5 timeframe 策略",
-  tier_pro_f2: "实时提醒",
-  tier_premium_blurb: "Alpha Edge signals",
-  tier_premium_f1: "M15-M30 intraday 交易",
-  tier_premium_f2: "进阶分析",
-  tier_premium_f3: "优先支持",
-  tier_elite_blurb: "完整套件",
-  tier_elite_f1: "包含所有 indicators",
-  tier_elite_f2: "与 Jack 一对一指导",
-  tier_elite_f3: "定制策略",
-  tier_elite_f4: "尊享支持",
-  tier_enroll_via_bot: "通过我们的机器人注册",
-
+  pricing_free_alt: "通过 Versus Trade 申请",
+  pricing_broker_disclosure: "如果您通过我们的推荐链接开设 Versus Trade 账户，我们可能获得佣金。",
+  pricing_broker_steps:
+    "在 @EzyRegisterBot 中点击开户。选择注册新账户，或为现有的 Versus Trade 账户选择更换 IB。账户关联 IB 151787 后，打开套餐菜单，选择等级，并提交所需资料和必要的入金凭证供审核。",
+  pricing_broker_requirement: "Versus Trade 申请条件 —",
+  pricing_cta: "购买终身使用权",
+  tier_beginner_blurb: "无需经纪商入金",
+  tier_beginner_f1: "Technical Analysis 与 Mapping Like A Pro 电子书",
+  tier_beginner_f2: "TradingView 版 EzyMap Lite",
+  tier_includes_beginner: "含 Beginner 的所有权益",
+  tier_pro_blurb: "经纪商入金金额不限",
+  tier_pro_f1: "EzyScalper 私享 M1 和 M5 信号",
+  tier_pro_f2: "MT5 货币强弱指标",
+  tier_premium_blurb: "Standard Plus 账户最低入金 100 美元",
+  tier_premium_f1: "TradingView 版 EzyMap Pro，含 M1–H4 信号",
+  tier_premium_f2: "MT5 Auto TPSL 和 MTF Bias",
+  tier_premium_f3: "EzyIntraday 私享 M15 和 M30 信号",
+  tier_elite_blurb: "Standard Plus 账户最低入金 300 美元",
+  tier_elite_f1: "MT5 工具，含 Drawdown Guardian 和 Bulk Close",
+  tier_elite_f2: "Ezy Elite Circle，提供 Jack 一对一支持",
+  tier_elite_f3: "EzySwing 私享 H1 和 H4 信号",
+  tier_includes_premium: "含 Premium 的所有权益",
+  tier_includes_pro: "含 Pro 的所有权益",
   footer_track_record: "历史记录",
   footer_faq: "常见问题",
 
@@ -237,16 +239,17 @@ const zh: Record<TranslationKey, string> = {
     "两种风格:日内和波段。每个信号都会注明风格、入场、止损和止盈,方便您根据自己的时间安排匹配。",
   faq_g1_q4: "我需要交易经验吗?",
   faq_g1_a4: "不需要。我们的教学频道会逐步教授一切。从免费频道开始,边学边做。",
+  faq_existing_broker_account: "已有 Versus Trade 账户？",
   faq_g1_q5: "我应该使用哪个经纪商?",
   faq_g1_a5:
-    "我们推荐 Vantage Markets(我们的合作伙伴),但任何您信任的经纪商都可以配合我们的 signal 使用。",
+    "通过经纪商获取套餐使用权时，合作方为 Versus Trade（IB 151787）。直接购买无需 Versus Trade 账户。",
   faq_group2_title: "价格套餐",
   faq_g2_q1: "有免费选项吗?",
   faq_g2_a1:
-    "加入我们的免费 Telegram 频道,获取示例 signals 和教学内容。您也可以通过激活 Vantage Markets 账户免费解锁任何付费套餐, 无需信用卡。Beginner 套餐 $29 一次性付清是付费入门点, 单次付款,不会自动续费。",
+    "Telegram 公开频道免费。套餐可通过 @EzyRegisterBot 使用 Versus Trade IB 151787 申请。Beginner 无需入金，Pro 入金金额不限，Premium 和 Elite 分别需要在 Standard Plus 账户入金至少 100 和 300 美元。申请需审核。",
   faq_g2_q2: "Pro、Premium 和 Elite 套餐分别包含什么?",
   faq_g2_a2:
-    "Pro($49)增加完整 signal 推送和 indicators。Premium($99)增加 macro 与基本面分析台以及优先支持。Elite($299)增加 Jack 的个人指导、一对一入门辅导以及其他一切内容。",
+    "Pro 新增 EzyScalper 和 MT5 货币强弱指标。Premium 新增 EzyIntraday、EzyMap Pro、Auto TPSL 和 MTF Bias。Elite 新增 EzySwing、更多 MT5 工具及 Jack 的一对一支持。终身价：Beginner 29、Pro 49、Premium 99、Elite 299 美元。",
   faq_g2_q3: "之后可以升级或降级吗?",
   faq_g2_a3:
     "可以。打开注册机器人,选择您的新套餐,付款确认后账户即会更新。您的交易记录和历史会保留。",
@@ -256,13 +259,13 @@ const zh: Record<TranslationKey, string> = {
   faq_group3_title: "注册与您的账户",
   faq_g3_q1: "我如何注册付费套餐?",
   faq_g3_a1:
-    "点击任何套餐上的 Enroll Now,打开我们在 Telegram 上的注册机器人,选择您的套餐,并通过 Stripe 安全刷卡付款。付款确认后您的权限立即生效。",
+    "在套餐页选择购买终身访问权限，即可使用银行卡付款。你也可以通过 @EzyRegisterBot 的套餐菜单使用银行卡、Telegram Stars 或 USDT 购买。提交付款凭证后，我们会审核 USDT 付款。",
   faq_g3_q2: "我如何访问我的账户?",
   faq_g3_a2:
     "在机器人中输入 /account 获取一键登录链接,或在网站上使用机器人发送到您 Telegram 的 6 位数字代码登录: 无需密码。",
   faq_g3_q3: "付款后会发生什么?",
   faq_g3_a3:
-    "机器人会立即确认您的付款,您的仪表板随即解锁:按套餐分级的 signal 推送、您的个人交易记录、业绩统计和账单历史。",
+    "在网站付款后，按确认页面的提示在 Telegram 领取访问权限。通过 Versus Trade 申请时，请等待团队审核你的资料和必要的入金凭证。",
   faq_g3_q4: "有问题该联系谁?",
   faq_g3_a4:
     "使用机器人中的 💬 Ask Sarah 按钮(或输入 /ask)与我们的支持负责人实时聊天,或直接联系 t.me/ezysarah。",
@@ -280,7 +283,7 @@ const zh: Record<TranslationKey, string> = {
   footer_enrollment_bot: "注册机器人",
   footer_support: "支持(Sarah)",
   footer_macro_fundamentals: "Macro 与基本面",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "隐私政策",
   footer_terms: "服务条款",
   footer_contact: "联系我们",
@@ -294,6 +297,7 @@ const zh: Record<TranslationKey, string> = {
   tools_tv_section_sub: "一次性授权,终身更新。",
   tools_mt5_section_title: "MT5 indicators",
   tools_mt5_section_sub: "选择期限: 月度、6 个月或年度。",
+  tools_mt5_trial: "向 Sarah 咨询 MT5 三天试用",
   tools_buy: "购买",
   tools_open_tv_account: "开设免费 TradingView 账户",
   term_1m: "1 个月",
@@ -548,11 +552,9 @@ const zh: Record<TranslationKey, string> = {
     "与我们会员交易时使用的完全相同的 TradingView 和 MT5 工具: 绘图、风险控制与多 timeframe 偏向。",
   indicators_cta_get: "获取你的 indicator",
   indicators_cta_ask: "咨询 Sarah",
-  indicators_vantage_title: "激活 Vantage 账户即可免费使用",
-  indicators_vantage_body:
-    "在 IB 26468008 下开户,套餐所含 indicators 即可免费解锁: Beginner 含 Lite,Pro 含 Currency Strength,Premium 含 Auto TPSL 与 MTF Bias,Elite 含全套 MT5 工具。",
-  indicators_vantage_open: "开设账户",
-  indicators_vantage_free: "获取免费访问",
+  indicators_broker_title: "信号套餐内含指标",
+  indicators_broker_body:
+    "比较套餐权益和 Versus Trade 入金要求。通过 @EzyRegisterBot 使用 IB 151787 申请，或直接购买套餐。",
   indicators_footnote: "价格以美元计,付款前在注册机器人内确认。交易存在亏损风险。",
   macro_meta_title: "Macro 与 crypto 台: EzyMap Algo",
   macro_meta_desc:
@@ -616,7 +618,7 @@ const zh: Record<TranslationKey, string> = {
     "Beginner、Pro、Premium 和 Elite 均为一次性终身购买。访问权限不会过期,也不会自动续费或重复扣款。",
   terms_broker_title: "经纪商关系",
   terms_broker_body:
-    "我们是 Vantage Markets 的介绍经纪商(IB)合作伙伴,如果你通过我们的链接开户,我们可能获得佣金。你可以自由选择任何经纪商。",
+    "如果你通过我们的经纪商推荐链接开户，我们可能会获得佣金。Versus Trade 是我们的套餐申请合作伙伴。你可以自由选择经纪商。",
   terms_access_title: "访问权限",
   terms_access_body: "分享私密频道内容或登录凭证将被立即移除,且不予退款。",
   ebook_meta_suffix: "免费交易 PDF | EzyMap ALGO",
@@ -689,7 +691,7 @@ const zh: Record<TranslationKey, string> = {
     "加入 640+ 名交易者，在 Telegram 上获取实时交易信号与教学。由 TradingView 指标驱动的外汇、加密货币与商品实时提醒。",
   faq_meta_title: "常见问题: EzyMap ALGO 交易信号",
   faq_meta_desc:
-    "关于 EzyMap ALGO 的交易流程、价格方案、30 天 Vantage 试用、注册、账户与支持的解答。",
+    "关于 EzyMap ALGO 信号套餐、Versus Trade 申请资格、终身使用权、MT5 试用和客服的解答。",
   ezyai_meta_title: "EzyAI: Telegram 上的 AI 交易信号 | EzyMap Algo",
   ezyai_meta_desc:
     "EzyAI 将免费市场数据转化为 Telegram 上的交易共振: 技术分析、实时观察提醒、基本面与自动交易信号，免费开始。",

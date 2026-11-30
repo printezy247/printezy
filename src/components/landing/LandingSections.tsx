@@ -40,6 +40,7 @@ import {
 } from "@/lib/analytics";
 import { EBOOK_COVER_MAPPING, EBOOK_COVER_TECHNICAL } from "@/lib/ebooks";
 import { LINKS } from "@/lib/links";
+import { formatUsd, getCatalogItem } from "@/lib/catalog";
 import { formatLocalPriceEstimate } from "@/lib/locale-pricing";
 import { getLocaleFxRates } from "@/lib/locale-pricing.functions";
 export { LINKS } from "@/lib/links";
@@ -124,6 +125,7 @@ function SupportCta({ className = "" }: { className?: string }) {
 }
 
 function NeonFreeAccessButton({ href, event }: { href: string; event: string }) {
+  const { t } = useTranslation();
   return (
     <div className="flex justify-center">
       <a
@@ -131,7 +133,7 @@ function NeonFreeAccessButton({ href, event }: { href: string; event: string }) 
         onClick={() => goTrack(event)}
         className="neon-free-btn neon-free-btn--compact"
       >
-        <span className="neon-free-btn-inner">Get Free Access</span>
+        <span className="neon-free-btn-inner">{t("pricing_free_alt")}</span>
       </a>
     </div>
   );
@@ -234,91 +236,52 @@ export function Features() {
 /* Packages                                                            */
 /* ------------------------------------------------------------------ */
 
-type Tier = {
-  name: string;
-  blurbKey: TranslationKey;
-  featureKeys: TranslationKey[];
-  href: string;
-  /** Catalog SKU (see src/lib/catalog.ts) — Enroll Now deep-links to this card on /pricing. */
-  sku: string;
-  event: string;
-  highlight?: boolean;
-  image?: string;
-  price: string;
-  priceNote?: string;
-  /** Paid tiers also offer the no-card Vantage activation route. */
-  freeAlt?: boolean;
-  /** Optional "Open Your Account" affiliate link shown above the main CTA. */
-  openAccountHref?: string;
-  openAccountEvent?: string;
-};
-
-const TIERS: Tier[] = [
+const TIERS = [
   {
     name: "Beginner",
-    price: "$29",
-    priceNote: "one-time",
-    blurbKey: "tier_beginner_blurb",
-    featureKeys: [
-      "tier_beginner_f1",
-      "tier_beginner_f2",
-      "tier_beginner_f3",
-      "tier_enroll_via_bot",
-    ],
-    href: LINKS.bot,
     sku: "signal_beginner",
     event: "pricing_beginner",
     image: tierFree,
-    freeAlt: true,
+    requirement: "tier_beginner_blurb",
+    perks: ["tier_beginner_f1", "tier_beginner_f2"],
   },
   {
     name: "Pro",
-    price: "$49",
-    priceNote: "one-time",
-    blurbKey: "tier_pro_blurb",
-    featureKeys: ["tier_pro_f1", "tier_pro_f2", "tier_enroll_via_bot"],
-    href: LINKS.bot,
     sku: "signal_pro",
     event: "pricing_pro",
     image: tierPro,
-    freeAlt: true,
+    requirement: "tier_pro_blurb",
+    perks: ["tier_pro_f1", "tier_pro_f2", "tier_includes_beginner"],
   },
   {
     name: "Premium",
-    price: "$99",
-    priceNote: "one-time",
-    blurbKey: "tier_premium_blurb",
-    featureKeys: ["tier_premium_f1", "tier_premium_f2", "tier_premium_f3", "tier_enroll_via_bot"],
-    href: LINKS.bot,
     sku: "signal_premium",
     event: "pricing_premium",
-    highlight: true,
     image: tierPremium,
-    freeAlt: true,
+    requirement: "tier_premium_blurb",
+    perks: ["tier_premium_f1", "tier_premium_f2", "tier_premium_f3", "tier_includes_pro"],
+    highlight: true,
   },
   {
     name: "Elite",
-    price: "$299",
-    priceNote: "one-time",
-    blurbKey: "tier_elite_blurb",
-    featureKeys: [
-      "tier_elite_f1",
-      "tier_elite_f2",
-      "tier_elite_f3",
-      "tier_elite_f4",
-      "tier_enroll_via_bot",
-    ],
-    href: LINKS.bot,
     sku: "signal_elite",
     event: "pricing_elite",
     image: tierElite,
-    freeAlt: true,
+    requirement: "tier_elite_blurb",
+    perks: ["tier_elite_f1", "tier_elite_f2", "tier_elite_f3", "tier_includes_premium"],
   },
-];
+] satisfies {
+  name: string;
+  sku: string;
+  event: string;
+  image: string;
+  requirement: TranslationKey;
+  perks: TranslationKey[];
+  highlight?: boolean;
+}[];
 
 export function Pricing() {
   const botHref = useBotLink();
-  const { formatted: memberCount } = useMemberCount();
   const { t: tt, locale } = useTranslation();
   const fetchFxRates = useServerFn(getLocaleFxRates);
   const [fxRates, setFxRates] = useState<Awaited<ReturnType<typeof getLocaleFxRates>>>(null);
@@ -344,21 +307,29 @@ export function Pricing() {
         title={tt("pricing_title")}
         subtitle={tt("pricing_subtitle")}
       />
+      <p className="mx-auto mb-6 max-w-3xl text-center text-sm text-body">
+        {tt("pricing_broker_steps")}
+      </p>
       <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        {TIERS.map((t, i) => (
-          <Reveal key={t.name} delay={i * 0.04} className="h-full">
-            <article
-              id={t.sku}
-              className={`card-lift relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl ${
-                t.highlight
-                  ? "border border-accent/60 bg-surface-elevated shadow-elevated ring-1 ring-accent/15 lg:-translate-y-1.5"
-                  : "glass-card"
-              }`}
-            >
-              {t.highlight ? (
-                <div className="bg-gold absolute inset-x-0 top-0 z-10 h-[3px]" aria-hidden="true" />
-              ) : null}
-              {t.image ? (
+        {TIERS.map((t, i) => {
+          const item = getCatalogItem(t.sku);
+          if (!item) return null;
+          return (
+            <Reveal key={t.name} delay={i * 0.04} className="h-full">
+              <article
+                id={t.sku}
+                className={`card-lift relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl ${
+                  t.highlight
+                    ? "border border-accent/60 bg-surface-elevated shadow-elevated ring-1 ring-accent/15 lg:-translate-y-1.5"
+                    : "glass-card"
+                }`}
+              >
+                {t.highlight ? (
+                  <div
+                    className="bg-gold absolute inset-x-0 top-0 z-10 h-[3px]"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0c0b]">
                   {t.highlight ? (
                     <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f4d786] backdrop-blur-md shadow-lg">
@@ -374,92 +345,50 @@ export function Pricing() {
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a0c0b]/90 to-transparent" />
                 </div>
-              ) : (
-                <div className="bg-metal relative aspect-[16/9] w-full overflow-hidden border-b border-border">
-                  {t.highlight ? (
-                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f4d786] backdrop-blur-md shadow-lg">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      {tt("pricing_most_popular")}
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {t.name}
+                  </h3>
+                  <p className="mt-2 flex items-baseline justify-center gap-1.5 text-center">
+                    <span className="font-mono text-2xl font-extrabold tracking-tight tabular-nums text-foreground">
+                      {formatUsd(item.amountCents)}
                     </span>
-                  ) : null}
-                </div>
-              )}
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  {t.name}
-                </h3>
-                <p className="mt-2 flex items-baseline justify-center gap-1.5 text-center">
-                  <span className="font-mono text-2xl font-extrabold tracking-tight tabular-nums text-foreground">
-                    {t.price}
-                  </span>
-                  {fxLoaded
-                    ? (() => {
-                        const estimate = formatLocalPriceEstimate(
-                          Number(t.price.replace(/[^0-9.]/g, "")) * 100,
-                          locale,
-                          fxRates?.quotes ?? {},
-                        );
-                        return estimate ? (
-                          <span
-                            className="text-xs text-muted-foreground"
-                            title="Daily reference-rate estimate; checkout is charged in USD"
-                          >
-                            ≈ {estimate} estimate
-                          </span>
-                        ) : null;
-                      })()
-                    : null}
-                  {t.priceNote ? (
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                      {t.priceNote}
-                    </span>
-                  ) : null}
-                </p>
-                {t.freeAlt ? (
-                  <p className="mt-1 text-center text-[11px] font-medium leading-snug text-accent">
-                    {tt("pricing_free_alt")}
+                    {fxLoaded
+                      ? (() => {
+                          const estimate = formatLocalPriceEstimate(
+                            item.amountCents,
+                            locale,
+                            fxRates?.quotes ?? {},
+                          );
+                          return estimate ? (
+                            <span
+                              className="text-xs text-muted-foreground"
+                              title="Daily reference-rate estimate; checkout is charged in USD"
+                            >
+                              ≈ {estimate} estimate
+                            </span>
+                          ) : null;
+                        })()
+                      : null}
                   </p>
-                ) : (
-                  <p className="mt-1 h-4" aria-hidden="true" />
-                )}
-                <p className="mt-2 text-center text-sm font-semibold text-body">
-                  {tt(t.blurbKey).replace("{memberCount}", memberCount)}
-                </p>
-                <ul className="mt-5 flex-1 space-y-2.5">
-                  {t.featureKeys.map((fk) => (
-                    <li key={fk} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span className="text-body">
-                        {tt(fk).replace("{memberCount}", memberCount)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {t.openAccountHref ? (
-                  <div className="mt-6 flex justify-center">
-                    <a
-                      href={t.openAccountHref}
-                      onClick={() => {
-                        if (t.openAccountEvent) goTrack(t.openAccountEvent);
-                      }}
-                      className="neon-free-btn neon-pearl neon-free-btn--compact"
-                    >
-                      <span className="neon-free-btn-inner">Open Account</span>
-                    </a>
+                  <p className="mt-2 text-center text-sm font-semibold text-body">
+                    {tt("pricing_broker_requirement")} {tt(t.requirement)}
+                  </p>
+                  <ul className="mt-5 flex-1 space-y-2.5">
+                    {t.perks.map((fk) => (
+                      <li key={fk} className="flex items-start gap-2 text-sm">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span className="text-body">{tt(fk)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6" onClickCapture={() => goTrack(t.event)}>
+                    <BuyButton sku={t.sku} label={tt("pricing_cta")} inlineForm />
                   </div>
-                ) : null}
-
-                <div
-                  className={t.openAccountHref ? "mt-2" : "mt-6"}
-                  onClickCapture={() => goTrack(t.event)}
-                >
-                  <BuyButton sku={t.sku} label={tt("pricing_cta")} inlineForm />
-                </div>
-                <p className="mt-1.5 flex items-center justify-center gap-1 text-center text-[11px] text-muted-foreground">
-                  <Lock className="h-3 w-3" /> Secured by Stripe
-                </p>
-                {t.freeAlt ? (
-                  t.name === "Premium" ? (
+                  <p className="mt-1.5 flex items-center justify-center gap-1 text-center text-[11px] text-muted-foreground">
+                    <Lock className="h-3 w-3" /> Secured by Stripe
+                  </p>
+                  {t.highlight ? (
                     <div className="mt-2">
                       <NeonFreeAccessButton href={botHref} event={`${t.event}_free_access`} />
                     </div>
@@ -467,16 +396,16 @@ export function Pricing() {
                     <div className="mt-2 flex justify-center">
                       <Button asChild variant="outline" size="sm" className="min-w-[168px]">
                         <a href={botHref} onClick={() => goTrack(`${t.event}_free_access`)}>
-                          Get Free Access
+                          {tt("pricing_free_alt")}
                         </a>
                       </Button>
                     </div>
-                  )
-                ) : null}
-              </div>
-            </article>
-          </Reveal>
-        ))}
+                  )}
+                </div>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
       <p className="mt-6 text-center text-xs text-muted-foreground">
         {tt("pricing_duration_note")}
@@ -491,10 +420,7 @@ export function Pricing() {
           informational and educational purposes only and are not personalized financial advice.
           Past performance is not indicative of future results.
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-body">
-          Vantage Markets is our affiliate partner. We may earn a commission if you open an account
-          through this link.
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-body">{tt("pricing_broker_disclosure")}</p>
       </div>
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Questions?{" "}

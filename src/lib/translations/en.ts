@@ -138,31 +138,34 @@ const en = {
   pricing_eyebrow: "Packages",
   pricing_title: "Start with clarity. Upgrade when you're ready.",
   pricing_subtitle:
-    "All tiers enroll through our bot. Want free access? Activate through Vantage Markets: no card required.",
+    "Buy lifetime access with a one-time payment, or apply through @EzyRegisterBot using a Versus Trade account under IB 151787. Broker applications require approval.",
   pricing_duration_note:
     "Every package is one payment. No subscription, nothing auto-renews. MT5 tools and EzyAI PRO are licensed per term (1, 6 or 12 months).",
   pricing_most_popular: "Most popular",
-  pricing_free_alt: "or free access by Vantage activation",
-  pricing_cta: "Enroll Now",
-
-  tier_beginner_blurb: "Start with essential signals",
-  tier_beginner_f1: "Join our {memberCount} trader community",
-  tier_beginner_f2: "Daily signals & education",
-  tier_beginner_f3: "Public channel access",
-  tier_pro_blurb: "Scalp Mastery Signals",
-  tier_pro_f1: "M5 Timeframe Strategies",
-  tier_pro_f2: "Real-time Alerts",
-  tier_premium_blurb: "Alpha Edge Signals",
-  tier_premium_f1: "M15-M30 Intraday",
-  tier_premium_f2: "Advanced Analysis",
-  tier_premium_f3: "Priority Support",
-  tier_elite_blurb: "Full Suite",
-  tier_elite_f1: "All indicators included",
-  tier_elite_f2: "1-on-1 Coaching with Jack",
-  tier_elite_f3: "Custom Strategies",
-  tier_elite_f4: "Premium Support",
-  tier_enroll_via_bot: "Enroll through our bot",
-
+  pricing_free_alt: "Apply via Versus Trade",
+  pricing_broker_disclosure:
+    "We may earn a commission if you open a Versus Trade account through our referral link.",
+  pricing_broker_steps:
+    "In @EzyRegisterBot, tap Open an account. Choose Register a new account or Change my IB for an existing Versus Trade account. Once your account is linked to IB 151787, open Packages, pick a tier and submit the requested details and any required deposit proof for review.",
+  pricing_broker_requirement: "Versus Trade eligibility —",
+  pricing_cta: "Buy Lifetime Access",
+  tier_beginner_blurb: "No broker deposit required",
+  tier_beginner_f1: "Technical Analysis & Mapping Like A Pro eBooks",
+  tier_beginner_f2: "EzyMap Lite for TradingView",
+  tier_includes_beginner: "Everything in Beginner",
+  tier_pro_blurb: "Any broker deposit amount",
+  tier_pro_f1: "EzyScalper private signals on M1 and M5",
+  tier_pro_f2: "MT5 Currency Strength Meter",
+  tier_premium_blurb: "US$100 minimum deposit on Standard Plus",
+  tier_premium_f1: "EzyMap Pro for TradingView with M1–H4 signals",
+  tier_premium_f2: "MT5 Auto TPSL and MTF Bias",
+  tier_premium_f3: "EzyIntraday private signals on M15 and M30",
+  tier_elite_blurb: "US$300 minimum deposit on Standard Plus",
+  tier_elite_f1: "MT5 tools including Drawdown Guardian and Bulk Close",
+  tier_elite_f2: "Ezy Elite Circle with 1-on-1 support from Jack",
+  tier_elite_f3: "EzySwing private signals on H1 and H4",
+  tier_includes_premium: "Everything in Premium",
+  tier_includes_pro: "Everything in Pro",
   footer_track_record: "Track Record",
   footer_faq: "FAQ",
 
@@ -248,16 +251,17 @@ const en = {
   faq_g1_q4: "Do I need trading experience?",
   faq_g1_a4:
     "No. Our education channel teaches everything step by step. Start on the free channel and learn as you go.",
+  faq_existing_broker_account: "Already have a Versus Trade account?",
   faq_g1_q5: "Which broker should I use?",
   faq_g1_a5:
-    "We recommend Vantage Markets (our affiliate partner), but any broker you trust will work with our routines.",
+    "Versus Trade is the partner for broker-based package access under IB 151787. Buying a package outright does not require a Versus Trade account.",
   faq_group2_title: "Pricing tiers",
   faq_g2_q1: "Is there a free option?",
   faq_g2_a1:
-    "Join our free Telegram channel for sample signals and education. You can also unlock any paid tier free by activating a Vantage Markets account, no card required. The Beginner tier at $29 one-time is the paid entry point, a single payment, nothing renews.",
+    "The public Telegram channel is free. For a package, apply in @EzyRegisterBot under Versus Trade IB 151787. Beginner requires no deposit, Pro requires any deposit, and Premium and Elite require Standard Plus deposits of at least US$100 and US$300 respectively. Applications require approval.",
   faq_g2_q2: "What's included in Pro, Premium and Elite?",
   faq_g2_a2:
-    "Pro ($49) adds the full signal feed and indicators. Premium ($99) adds the macro & fundamentals desk and priority support. Elite ($299) adds Jack's personal routines, 1-on-1 onboarding and everything else.",
+    "Pro adds EzyScalper and the MT5 Currency Strength Meter. Premium adds EzyIntraday, EzyMap Pro, Auto TPSL and MTF Bias. Elite adds EzySwing, more MT5 tools and 1-on-1 support from Jack. Lifetime prices are US$29 for Beginner, US$49 for Pro, US$99 for Premium and US$299 for Elite.",
   faq_g2_q3: "Can I upgrade or downgrade later?",
   faq_g2_a3:
     "Yes. Open the enrollment bot, choose your new package, and your account updates once payment is confirmed. Your trade log and history carry over.",
@@ -267,13 +271,13 @@ const en = {
   faq_group3_title: "Enrollment & your account",
   faq_g3_q1: "How do I enroll in a paid tier?",
   faq_g3_a1:
-    "Tap Enroll Now on any package to open our enrollment bot on Telegram, pick your tier, and pay securely by card through Stripe. Your access activates the moment payment is confirmed.",
+    "Select Buy Lifetime Access on the package page to pay by card. You can also buy through the Packages menu in @EzyRegisterBot, which offers card, Telegram Stars and USDT. USDT payments are reviewed after you submit proof.",
   faq_g3_q2: "How do I access my account?",
   faq_g3_a2:
     "Type /account in the bot for a one-tap signed-in link, or sign in on the site with a 6-digit code the bot sends to your Telegram: no passwords.",
   faq_g3_q3: "What happens after I pay?",
   faq_g3_a3:
-    "The bot confirms your payment instantly and your dashboard unlocks: the tier-gated signal feed, your personal trade log, performance stats and billing history.",
+    "After paying on the site, follow the confirmation page to claim your access in Telegram. For an application through Versus Trade, wait for the team to review your details and any required deposit proof.",
   faq_g3_q4: "Who do I contact for help?",
   faq_g3_a4:
     "Use the 💬 Ask Sarah button in the bot (or /ask) for live chat with our support lead, or reach her directly at t.me/ezysarah.",
@@ -292,7 +296,7 @@ const en = {
   footer_enrollment_bot: "Enrollment Bot",
   footer_support: "Support (Sarah)",
   footer_macro_fundamentals: "Macro & Fundamentals",
-  footer_vantage_markets: "Vantage Markets",
+  footer_versus_trade: "Versus Trade",
   footer_privacy: "Privacy Policy",
   footer_terms: "Terms of Service",
   footer_contact: "Contact",
@@ -306,6 +310,7 @@ const en = {
   tools_tv_section_sub: "One-time licence, lifetime updates.",
   tools_mt5_section_title: "MT5 Indicators",
   tools_mt5_section_sub: "Pick a term: monthly, 6-month or yearly.",
+  tools_mt5_trial: "Ask Sarah about a 3-day MT5 trial",
   tools_buy: "Buy",
   tools_open_tv_account: "Open a free TradingView account",
   term_1m: "1 Month",
@@ -564,11 +569,9 @@ const en = {
     "The same TradingView and MT5 tools our members trade with: mapping, risk control and multi-timeframe bias.",
   indicators_cta_get: "Get Your Indicator",
   indicators_cta_ask: "Ask Sarah",
-  indicators_vantage_title: "Free access with a Vantage activation",
-  indicators_vantage_body:
-    "Open an account under IB 26468008 and the indicators bundled with your package are unlocked at no extra cost: Lite on Beginner, Currency Strength on Pro, Auto TPSL and MTF Bias on Premium, the full MT5 set on Elite.",
-  indicators_vantage_open: "Open Account",
-  indicators_vantage_free: "Get Free Access",
+  indicators_broker_title: "Indicators included with signal packages",
+  indicators_broker_body:
+    "Compare package benefits and Versus Trade deposit requirements. Apply in @EzyRegisterBot under IB 151787, or buy a package outright.",
   indicators_footnote:
     "Prices are in USD and are confirmed inside the enrollment bot before payment. Trading carries risk of loss.",
   macro_meta_title: "Macro & Crypto Desk: EzyMap Algo",
@@ -637,7 +640,7 @@ const en = {
     "Beginner, Pro, Premium and Elite are one-time, lifetime purchases. Access does not expire and does not renew or re-bill.",
   terms_broker_title: "Broker relationship",
   terms_broker_body:
-    "We are an Introducing Broker affiliate of Vantage Markets and may earn a commission if you open an account through our link. You are free to use any broker.",
+    "We may earn a commission if you open an account through one of our broker referral links. Versus Trade is our partner for package applications. You are free to choose your broker.",
   terms_access_title: "Access",
   terms_access_body:
     "Sharing private channel content or credentials results in immediate removal without refund.",
@@ -715,7 +718,7 @@ const en = {
     "Join 640+ traders receiving live trading signals and education on Telegram. Real-time forex, crypto and commodity alerts powered by TradingView indicators.",
   faq_meta_title: "FAQ: EzyMap ALGO Trading Signals",
   faq_meta_desc:
-    "Answers about EzyMap ALGO trading routines, pricing tiers, the 30-day Vantage trial, enrollment, your account, and support.",
+    "Answers about EzyMap ALGO signal packages, Versus Trade eligibility, lifetime access, MT5 trials and support.",
   ezyai_meta_title: "EzyAI: AI Trading Signals on Telegram | EzyMap Algo",
   ezyai_meta_desc:
     "EzyAI turns free market data into trading confluence on Telegram: technical analysis, live watch alerts, fundamentals and autopilot signals, free to start.",
